@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "monrope-bold";
+  src: url(/fonts/Manrope-Bold.woff2) format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "monrope-regular";
+  src: url(/fonts/Manrope-Regular.woff2) format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /*  reference color
+  primary: #019FAB 
+  secondary: #FED97E  
+  accent: #238ec0 
+  light: #FFFFFF
+  light-gray: #F6F6F8
+  dark: "#2b2b2b",
+  dark-light: "#E1E1E1",
+  lightWarning: "#fffde7",
+  warning: "#f09a02",
+  not-active: "#FF8027",
+  hidden: "##ED1C24",
+  warning-light: "#EDCC7E",
+  alert: "#3f0505",
+   default color RGB
+  --primary-color: 106 17 65; 
+  --accent-color: 255 245 133; 
+  --secondary-color: 172 30 114;
+
+  suspend: #F59E0B
+  delete: #DC2626
+  cancel: #F1F5F9
+   */
+
+  --color-primary: rgb(1 159 171);
+  --color-secondary: rgb(254 217 126);
+  --color-accent: rgb(35 142 192);
+  --color-light: rgb(255 255 255);
+  --color-light-gray: rgb(246 246 248);
+  --color-dark: rgb(43 43 43);
+  --color-light-warning: rgb(255 253 231);
+  --color-not-active: rgb(255, 128, 39);
+  --color-hidden: rgb(237, 28, 36);
+  --color-warning: rgb(240 154 2);
+  --color-alert: rgb(63 5 5);
+  --color-secondary-green: rgb(52 136 109);
+  --color-success: rgb(0 145 38);
+
+  --color-suspend: rgb(245, 158, 11);
+  --color-delete: rgb(220, 38, 38);
+  --color-cancel: rgb(241, 245, 249);
+
+  --font-manrope-bold: "monrope-bold", sans-serif;
+  --font-monrope-regular: "monrope-regular", sans-serif;
+
+  --animate-shake: shake 0.2s ease-in-out;
+  --animate-fadeIn: fadeIn 0.2s ease-in-out;
+  --animate-fadeOut: fadeOut 0.2s ease-in-out;
+  --animate-slideUp: slideUp 0.2s ease-in-out;
+  --animate-slideDown: slideDown 0.2s ease-in-out;
+  --animate-loading: loading 1.5s ease-in-out infinite;
+}
+
+@layer base {
+  * {
+    @apply scroll-smooth font-monrope-regular;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold;
+  }
+  p {
+    @apply mb-2;
+  }
+  body {
+    @apply leading-relaxed font-monrope-regular text-xs min-h-full text-dark;
+  }
+  pre {
+    @apply font-monrope-regular;
+  }
+  nav {
+    @apply bg-primary;
+  }
+  table {
+    @apply border-collapse border-spacing-2 text-left w-full table-auto;
+  }
+  table tr:hover {
+    @apply bg-gray-100;
+  }
+  table tr {
+    @apply border-b border-solid border-gray-300;
+  }
+  table tr.currentUser .table-action {
+    @apply bg-primary/5 backdrop-opacity-100;
+  }
+  table th {
+    @apply font-bold bg-gray-200 py-2 px-3;
+  }
+  table td {
+    @apply px-3 py-2;
+  }
+  input,
+  select {
+    @apply h-[35px] border border-solid border-gray-300 p-2 rounded-lg w-full truncate bg-transparent outline-none;
+  }
+  select {
+    @apply text-xs h-[35px];
+  }
+  textarea {
+    @apply block border border-solid border-gray-300 p-2 rounded-lg w-full h-28 bg-transparent outline-none;
+  }
+  label {
+    @apply text-xs text-primary transform -translate-y-6 -translate-x-1 absolute left-3 top-4 px-1  z-10 isolate;
+  }
+  label:after {
+    @apply content-[''] w-[97%] h-[2.5px] absolute left-px top-[7.2px] bg-white -z-10;
+  }
+  input:disabled,
+  select:disabled,
+  textarea:disabled,
+  :disabled {
+    @apply bg-gray-100 border-gray-200 cursor-not-allowed hover:bg-gray-100 hover:text-inherit hover:border-gray-200;
+  }
+  input::file-selector-button {
+    @apply mr-5 border-0 bg-primary disabled:bg-gray-200 rounded-md text-white cursor-pointer px-1 py-0;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply border border-solid border-primary outline-0;
+  }
+  input.account__password {
+    @apply !border-0 !border-b !rounded-none focus:!border-t-0 focus:!border-r-0 focus:!border-l-0 px-0 py-0 h-[unset];
+  }
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@layer utilities {
+  .loading-bar::after {
+    @apply content-[''] absolute top-0 left-0 w-[180%] h-full bg-gradient-to-r from-transparent via-[#eeeeee] to-transparent animate-loading;
+  }
+  .dropdown.active {
+    @apply opacity-100 scale-100 visible ease-in-out duration-200 transition-all;
+  }
+  .dropdown.inactive {
+    @apply opacity-0 scale-90 visible ease-in-out duration-200 transition-all pointer-events-none;
+  }
+  span.error-show {
+    @apply text-[11px] absolute right-1 -bottom-5 text-red-500 italic z-10;
+  }
+  input.error-show,
+  select.error-show,
+  textarea.error-show {
+    @apply border border-red-500 animate-shake;
+  }
+  label.error-show {
+    @apply text-red-500;
+  }
+  .tooltip-action-table {
+    @apply relative p-1 bg-transparent leading-none z-20;
+  }
+  .tooltip-action-table::after {
+    @apply content-[attr(data-tooltip)] absolute -translate-x-2/4 bottom-full -top-[24px] bg-dark/80 text-white p-1 rounded-sm h-fit leading-none z-20 whitespace-nowrap text-center opacity-0 text-[10px] pointer-events-none transition ease-linear scale-0 duration-75 left-1/2;
+  }
+  .tooltip-action-table:hover::after {
+    @apply opacity-100 scale-100;
+  }
+
+  .btn-action-table svg {
+    @apply fill-gray-800/70;
+  }
+
+  .btn {
+    @apply px-[18px] py-[14px] bg-white rounded-full text-black border border-transparent  items-center gap-[15px] transition-all duration-500 cursor-pointer min-w-[180px] justify-center text-base font-monrope-regular;
+  }
+
+ 
+}

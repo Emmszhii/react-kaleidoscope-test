@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { FiPlus, FiSearch, FiEdit2, FiTrash2, FiChevronDown, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import Table from "../components/Table/Table";
+import AddEditAnswerModal from "../Components/Modal/ChatbotManagement/Addeditanswermodal";
+import DeleteAnswerModal from "../Components/Modal/ChatbotManagement/Deleteanswermodal";
 
 // =============================================================================
 // CHATBOT MANAGEMENT — Backend Integration Notes
@@ -232,6 +234,9 @@ const buildColumns = ({ onEdit, onDelete }) => [
 // ── ChatbotManagement Page ────────────────────────────────────────────────────
 const ChatbotManagement = () => {
   const [search, setSearch]           = useState("");
+  const [editRow, setEditRow]           = useState(null);
+  const [addOpen, setAddOpen]           = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState(null);
   const [category, setCategory]       = useState("All Categories");
   const [page, setPage]               = useState(1);
   const [categoryOpen, setCategoryOpen] = useState(false);
@@ -253,8 +258,8 @@ const ChatbotManagement = () => {
 
   const handleSearch   = (val) => { setSearch(val); setPage(1); };
   const handleCategory = (cat) => { setCategory(cat); setCategoryOpen(false); setPage(1); };
-  const handleEdit     = (row) => { /* TODO: setEditRow(row) to open AddEditModal */ };
-  const handleDelete   = (id)  => { /* TODO: DELETE /api/chatbot/keywords/:id then refresh */ };
+  const handleEdit     = (row) => setEditRow(row);
+  const handleDelete   = (id)  => setDeleteTarget(id);
 
   const COLUMNS = buildColumns({ onEdit: handleEdit, onDelete: handleDelete });
 
@@ -273,7 +278,7 @@ const ChatbotManagement = () => {
             </p>
           </div>
           <button
-            // TODO: onClick={() => setAddModalOpen(true)}
+            onClick={() => setAddOpen(true)}
             className="flex items-center gap-2 px-4 py-2.5 bg-primary text-white text-sm font-semibold
               rounded-xl hover:bg-primary/90 transition-all duration-150 shadow-sm shrink-0"
           >
@@ -334,6 +339,28 @@ const ChatbotManagement = () => {
         </div>
 
       </div>
+
+      {/* ── Modals ── */}
+      <AddEditAnswerModal
+        isOpen={addOpen || !!editRow}
+        onClose={() => { setAddOpen(false); setEditRow(null); }}
+        row={editRow}
+        onSave={async (data) => {
+          // TODO: POST /api/chatbot/keywords (add) or PUT /api/chatbot/keywords/:id (edit)
+          console.log("Save payload:", data);
+        }}
+      />
+
+      <DeleteAnswerModal
+        isOpen={!!deleteTarget}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={async () => {
+          // TODO: DELETE /api/chatbot/keywords/${deleteTarget}, then refresh list
+          console.log("Delete id:", deleteTarget);
+          setDeleteTarget(null);
+        }}
+      />
+
     </div>
   );
 };

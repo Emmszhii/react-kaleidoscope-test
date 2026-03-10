@@ -3,6 +3,8 @@ import { DesktopNav, MobileTopBar, MobileDrawer, MobileBottomNav } from "./Navig
 import Dashboard from "./Tab/Dashboard";
 import Feedback from "./Tab/Feedback";
 import ChatbotManagement from "./Tab/ChatbotManagement";
+import Announcements from "./Tab/Announcement";
+import Users from "./Tab/Settings/User";
 
 // ── Placeholder pages ─────────────────────────────────────────────────────────
 const Placeholder = ({ title }) => (
@@ -22,10 +24,10 @@ const TABS = {
   dashboard:         { component: Dashboard },
   feedback:          { component: Feedback },
   chatbot:           { component: ChatbotManagement },
-  announcements:     { component: () => <Placeholder title="Announcements" /> },
-  "settings-general":      { component: () => <Placeholder title="General Settings" /> },
-  "settings-security":     { component: () => <Placeholder title="Security Settings" /> },
-  "settings-integrations": { component: () => <Placeholder title="Integrations" /> },
+  announcements:     { component: Announcements },
+  "settings-users":      { component: Users },
+  "settings-roles":     { component: () => <Placeholder title="Security Settings" /> },
+  "settings-notifications": { component: () => <Placeholder title="Integrations" /> },
 };
 
 const ADMIN_USER = {

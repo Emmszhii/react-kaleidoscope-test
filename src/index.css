@@ -57,6 +57,10 @@
   --color-delete: rgb(220, 38, 38);
   --color-cancel: rgb(241, 245, 249);
 
+  --color-kaleidoscope-primary: #2b3bee;
+  --color-kaleidoscope-bg-light: #f6f6f8;
+  --color-kaleidoscope-bg-dark: #101222;
+
   --font-manrope-bold: "monrope-bold", sans-serif;
   --font-monrope-regular: "monrope-regular", sans-serif;
 
@@ -69,7 +73,7 @@
 }
 
 @layer base {
-  * {
+  *:not(.material-symbols-outlined) {
     @apply scroll-smooth font-monrope-regular;
   }
   h1,
@@ -88,9 +92,6 @@
   }
   pre {
     @apply font-monrope-regular;
-  }
-  nav {
-    @apply bg-primary;
   }
   table {
     @apply border-collapse border-spacing-2 text-left w-full table-auto;
@@ -120,12 +121,6 @@
   textarea {
     @apply block border border-solid border-gray-300 p-2 rounded-lg w-full h-28 bg-transparent outline-none;
   }
-  label {
-    @apply text-xs text-primary transform -translate-y-6 -translate-x-1 absolute left-3 top-4 px-1  z-10 isolate;
-  }
-  label:after {
-    @apply content-[''] w-[97%] h-[2.5px] absolute left-px top-[7.2px] bg-white -z-10;
-  }
   input:disabled,
   select:disabled,
   textarea:disabled,
@@ -146,6 +141,20 @@
   button {
     @apply cursor-pointer;
   }
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+  }
 }
 
 @layer utilities {
@@ -165,9 +174,6 @@
   select.error-show,
   textarea.error-show {
     @apply border border-red-500 animate-shake;
-  }
-  label.error-show {
-    @apply text-red-500;
   }
   .tooltip-action-table {
     @apply relative p-1 bg-transparent leading-none z-20;

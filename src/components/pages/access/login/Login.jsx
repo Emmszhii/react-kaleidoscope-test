@@ -39,7 +39,7 @@ const Login = () => {
 
       if (isStudent) {
         navigate("/student");
-      }else if(isAdmin){
+      } else if (isAdmin) {
         navigate("/admin");
       } else {
         setAuthError("Invalid email or password. Please try again.");
@@ -92,8 +92,8 @@ const Login = () => {
         <div className="w-full max-w-md">
           {/* Mobile Logo */}
           <div className="lg:hidden flex items-center gap-2 mb-10">
-            <div className="size-8 bg-primary text-white rounded-lg flex items-center justify-center">
-              <span className="material-symbols-outlined text-xl">child_care</span>
+            <div className="size-12 bg-light text-white rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 p-2">
+              <img src="/logo.png" alt="" />
             </div>
             <span className="text-xl font-bold">
               Kaleidoscope Kids Learning Center
@@ -112,8 +112,17 @@ const Login = () => {
             {authError && (
               <div className="flex items-center gap-2.5 px-4 py-3 bg-red-50 border border-red-200 rounded-xl">
                 <span className="text-red-500 shrink-0">
-                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                  <svg
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                      clipRule="evenodd"
+                    />
                   </svg>
                 </span>
                 <p className="text-sm text-red-600">{authError}</p>
@@ -151,7 +160,9 @@ const Login = () => {
                 />
               </div>
               {formik.touched.email && formik.errors.email && (
-                <p className="mt-1.5 text-xs text-red-500">{formik.errors.email}</p>
+                <p className="mt-1.5 text-xs text-red-500">
+                  {formik.errors.email}
+                </p>
               )}
             </div>
 
@@ -197,31 +208,18 @@ const Login = () => {
                   type="button"
                   onClick={togglePasswordVisibility}
                 >
-                  {showPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
+                  {showPassword ? (
+                    <FaEyeSlash size={18} />
+                  ) : (
+                    <FaEye size={18} />
+                  )}
                 </button>
               </div>
               {formik.touched.password && formik.errors.password && (
-                <p className="mt-1.5 text-xs text-red-500">{formik.errors.password}</p>
+                <p className="mt-1.5 text-xs text-red-500">
+                  {formik.errors.password}
+                </p>
               )}
-            </div>
-
-            {/* Remember Me Checkbox */}
-            <div className="flex items-center gap-2">
-              <input
-                className="w-4 h-4 border border-slate-300 rounded accent-primary cursor-pointer"
-                id="rememberMe"
-                name="rememberMe"
-                type="checkbox"
-                checked={formik.values.rememberMe}
-                onChange={formik.handleChange}
-              />
-              <label
-                className="text-sm text-slate-600 cursor-pointer select-none"
-                htmlFor="rememberMe"
-                style={{ position: "static", transform: "none", color: "inherit", padding: 0 }}
-              >
-                Keep me logged in
-              </label>
             </div>
 
             {/* Submit Button */}

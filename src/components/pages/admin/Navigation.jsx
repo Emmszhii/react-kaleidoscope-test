@@ -1,3 +1,4 @@
+import { devBaseImgUrl } from "@/components/helpers/functions-general";
 import React, { useState } from "react";
 import {
   FiGrid,
@@ -118,7 +119,7 @@ export const DesktopNav = ({ active, onNavigate, adminUser }) => {
       <div className="flex items-center gap-3 px-4 py-4 border-b border-slate-100">
         <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
           <img
-            src="/logo.png"
+            src={`${devBaseImgUrl}/logo.png`}
             alt="Kaleidoscope"
             className="size-4 object-contain"
           />

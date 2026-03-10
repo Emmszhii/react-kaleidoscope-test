@@ -2,7 +2,7 @@ import { StoreContext } from "@/store/StoreContext";
 import React from "react";
 import { Link } from "react-router-dom";
 
-export const urlPath = "http://localhost/react-vite/react-kaleidoscope";
+export const urlPath = "http://localhost/react-vite/react-kaleidoscope/public";
 export const urlPathWebsite = "http://localhost/react-vite/react-kaleidoscope";
 export const folderName = `/public`;
 export const apiVersion = `/v1`;
@@ -10,7 +10,7 @@ export const apiVersion = `/v1`;
 export const devApiUrl = `${urlPath}/rest`;
 export const devBaseImgUrl = `${urlPath}/img`;
 export const devBaseUrl = `${urlPath}`;
-export const devNavUrl = "/";
+export const devNavUrl = "/kaleidoscope";
 
 // dev key
 export const devKey =

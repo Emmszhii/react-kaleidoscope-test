@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [tailwindcss(), react() ],
-  base: "/", // local
+  base: "/kaleidoscope", // local
   build: {
     chunkSizeWarningLimit: 15000,
   },

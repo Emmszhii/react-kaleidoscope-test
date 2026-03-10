@@ -55,7 +55,15 @@ const ADMIN_USER = {
 
 // ── Container ─────────────────────────────────────────────────────────────────
 const AdminContainer = () => {
-  const [activeTab, setActiveTab] = useState("dashboard");
+  const [activeTab, setActiveTab] = useState(
+    () => sessionStorage.getItem("adminActiveTab") ?? "dashboard",
+  );
+
+  const handleNavigate = (tab) => {
+    sessionStorage.setItem("adminActiveTab", tab);
+    setActiveTab(tab);
+  };
+
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const { component: ActiveView } = TABS[activeTab] ?? TABS.dashboard;
@@ -63,36 +71,29 @@ const AdminContainer = () => {
   return (
     <div className="flex flex-col h-screen bg-slate-900 font-monrope-regular">
       <main className="flex-1 overflow-hidden border border-slate-200 shadow-xl flex flex-col md:flex-row bg-white min-h-0">
-        {/* Desktop Sidebar */}
         <DesktopNav
           active={activeTab}
-          onNavigate={setActiveTab}
+          onNavigate={handleNavigate} // ← was setActiveTab
           adminUser={ADMIN_USER}
         />
-
-        {/* Mobile Top Bar */}
         <MobileTopBar
           adminUser={ADMIN_USER}
           onMenuOpen={() => setDrawerOpen(true)}
         />
-
-        {/* Mobile Drawer */}
         {drawerOpen && (
           <MobileDrawer
             active={activeTab}
-            onNavigate={setActiveTab}
+            onNavigate={handleNavigate} // ← was setActiveTab
             adminUser={ADMIN_USER}
             onClose={() => setDrawerOpen(false)}
           />
         )}
-
-        {/* Page content */}
         <div className="flex-1 min-w-0 min-h-0 overflow-hidden flex flex-col">
           <div className="flex-1 min-h-0 overflow-hidden">
             <ActiveView />
           </div>
-          {/* Mobile Bottom Nav */}
-          <MobileBottomNav active={activeTab} onNavigate={setActiveTab} />
+          <MobileBottomNav active={activeTab} onNavigate={handleNavigate} />{" "}
+          {/* ← was setActiveTab */}
         </div>
       </main>
     </div>

@@ -16,17 +16,25 @@ export const DesktopNav = ({ active, onNavigate, studentUser }) => (
     {/* Brand */}
     <div className="flex items-center gap-3 px-5 py-5 border-b border-slate-100">
       <div className="size-9 rounded-xl flex items-center justify-center shrink-0">
-        <img src="/logo.png" alt="Kaleidoscope logo" className="size-5 object-contain" />
+        <img
+          src="/logo.png"
+          alt="Kaleidoscope logo"
+          className="size-5 object-contain"
+        />
       </div>
       <div className="min-w-0">
-        <p className="text-sm font-bold text-slate-900 truncate leading-tight">Kaleidoscope</p>
-        <p className="text-[11px] text-slate-400 leading-tight mt-0.5">Student Assistant</p>
+        <p className="text-sm font-bold text-dark-900 truncate leading-tight">
+          Kaleidoscope
+        </p>
+        <p className="text-[11px] text-dark-400 leading-tight mt-0.5">
+          Student Assistant
+        </p>
       </div>
     </div>
 
     {/* Main Menu */}
     <div className="px-3 py-5">
-      <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 px-2 mb-2">
+      <p className="text-[10px] font-semibold uppercase tracking-widest text-dark-400 px-2 mb-2">
         Main Menu
       </p>
       <ul className="space-y-0.5">
@@ -37,15 +45,18 @@ export const DesktopNav = ({ active, onNavigate, studentUser }) => (
               <button
                 onClick={() => onNavigate(id)}
                 className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group
-                  ${isActive
-                    ? "bg-primary/10 text-primary"
-                    : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"
+                  ${
+                    isActive
+                      ? "bg-primary/10 text-primary"
+                      : "text-dark-500 hover:bg-slate-50 hover:text-dark-700"
                   }`}
               >
                 <Icon
                   size={16}
                   className={`shrink-0 transition-colors ${
-                    isActive ? "text-primary" : "text-slate-400 group-hover:text-slate-500"
+                    isActive
+                      ? "text-primary"
+                      : "text-dark-400 group-hover:text-dark-500"
                   }`}
                 />
                 <span className="truncate">{label}</span>
@@ -61,19 +72,30 @@ export const DesktopNav = ({ active, onNavigate, studentUser }) => (
       <div className="flex items-center gap-2.5">
         <div className="size-8 rounded-full bg-primary/20 overflow-hidden shrink-0 flex items-center justify-center">
           {studentUser.avatar ? (
-            <img src={studentUser.avatar} alt={studentUser.name} className="size-full object-cover" />
+            <img
+              src={studentUser.avatar}
+              alt={studentUser.name}
+              className="size-full object-cover"
+            />
           ) : (
             <span className="text-xs font-bold text-primary">
-              {studentUser.name.split(" ").map((n) => n[0]).join("")}
+              {studentUser.name
+                .split(" ")
+                .map((n) => n[0])
+                .join("")}
             </span>
           )}
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-xs font-semibold text-slate-800 truncate leading-tight">{studentUser.name}</p>
-          <p className="text-[10px] text-slate-400 truncate leading-tight mt-0.5">{studentUser.studentId}</p>
+          <p className="text-xs font-semibold text-dark-800 truncate leading-tight">
+            {studentUser.name}
+          </p>
+          <p className="text-[10px] text-dark-400 truncate leading-tight mt-0.5">
+            {studentUser.studentId}
+          </p>
         </div>
         <button
-          className="shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all duration-150"
+          className="shrink-0 p-1.5 rounded-lg text-dark-400 hover:text-red-500 hover:bg-red-50 transition-all duration-150"
           title="Sign out"
           onClick={handleLogout}
         >
@@ -89,15 +111,21 @@ export const MobileTopBar = ({ active, studentUser, onMenuOpen }) => (
   <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-slate-100 shrink-0">
     <div className="flex items-center gap-2.5">
       <img src="/logo.png" alt="logo" className="size-5 object-contain" />
-      <span className="text-sm font-bold text-slate-900">Kaleidoscope</span>
+      <span className="text-sm font-bold text-dark-900">Kaleidoscope</span>
     </div>
     <div className="flex items-center gap-2">
       <div className="size-7 rounded-full bg-primary/20 flex items-center justify-center">
         <span className="text-[10px] font-bold text-primary">
-          {studentUser.name.split(" ").map((n) => n[0]).join("")}
+          {studentUser.name
+            .split(" ")
+            .map((n) => n[0])
+            .join("")}
         </span>
       </div>
-      <button onClick={onMenuOpen} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors">
+      <button
+        onClick={onMenuOpen}
+        className="p-1.5 rounded-lg text-dark-500 hover:bg-slate-100 transition-colors"
+      >
         <FiMenu size={18} />
       </button>
     </div>
@@ -119,18 +147,25 @@ export const MobileDrawer = ({ active, onNavigate, studentUser, onClose }) => (
         <div className="flex items-center gap-3">
           <img src="/logo.png" alt="logo" className="size-5 object-contain" />
           <div>
-            <p className="text-sm font-bold text-slate-900 leading-tight">Kaleidoscope</p>
-            <p className="text-[11px] text-slate-400 leading-tight mt-0.5">Student Assistant</p>
+            <p className="text-sm font-bold text-dark-900 leading-tight">
+              Kaleidoscope
+            </p>
+            <p className="text-[11px] text-dark-400 leading-tight mt-0.5">
+              Student Assistant
+            </p>
           </div>
         </div>
-        <button onClick={onClose} className="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 transition-colors">
+        <button
+          onClick={onClose}
+          className="p-1.5 rounded-lg text-dark-400 hover:bg-slate-100 transition-colors"
+        >
           <FiX size={16} />
         </button>
       </div>
 
       {/* Menu */}
       <div className="px-3 py-5 flex-1">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 px-2 mb-2">
+        <p className="text-[10px] font-semibold uppercase tracking-widest text-dark-400 px-2 mb-2">
           Main Menu
         </p>
         <ul className="space-y-0.5">
@@ -139,14 +174,21 @@ export const MobileDrawer = ({ active, onNavigate, studentUser, onClose }) => (
             return (
               <li key={id}>
                 <button
-                  onClick={() => { onNavigate(id); onClose(); }}
+                  onClick={() => {
+                    onNavigate(id);
+                    onClose();
+                  }}
                   className={`w-full flex items-center gap-2.5 px-3 py-3 rounded-xl text-sm font-medium transition-all duration-150 group
-                    ${isActive
-                      ? "bg-primary/10 text-primary"
-                      : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"
+                    ${
+                      isActive
+                        ? "bg-primary/10 text-primary"
+                        : "text-dark-500 hover:bg-slate-50 hover:text-dark-700"
                     }`}
                 >
-                  <Icon size={16} className={`shrink-0 ${isActive ? "text-primary" : "text-slate-400"}`} />
+                  <Icon
+                    size={16}
+                    className={`shrink-0 ${isActive ? "text-primary" : "text-dark-400"}`}
+                  />
                   <span className="truncate">{label}</span>
                 </button>
               </li>
@@ -160,14 +202,24 @@ export const MobileDrawer = ({ active, onNavigate, studentUser, onClose }) => (
         <div className="flex items-center gap-2.5">
           <div className="size-8 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
             <span className="text-xs font-bold text-primary">
-              {studentUser.name.split(" ").map((n) => n[0]).join("")}
+              {studentUser.name
+                .split(" ")
+                .map((n) => n[0])
+                .join("")}
             </span>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-slate-800 truncate">{studentUser.name}</p>
-            <p className="text-[10px] text-slate-400 truncate mt-0.5">{studentUser.studentId}</p>
+            <p className="text-xs font-semibold text-dark-800 truncate">
+              {studentUser.name}
+            </p>
+            <p className="text-[10px] text-dark-400 truncate mt-0.5">
+              {studentUser.studentId}
+            </p>
           </div>
-          <button className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all" onClick={handleLogout}>
+          <button
+            className="p-1.5 rounded-lg text-dark-400 hover:text-red-500 hover:bg-red-50 transition-all"
+            onClick={handleLogout}
+          >
             <FiLogOut size={14} />
           </button>
         </div>
@@ -186,7 +238,7 @@ export const MobileBottomNav = ({ active, onNavigate }) => (
           key={id}
           onClick={() => onNavigate(id)}
           className={`flex-1 flex flex-col items-center gap-1 py-3 text-[10px] font-semibold transition-colors
-            ${isActive ? "text-primary" : "text-slate-400"}`}
+            ${isActive ? "text-primary" : "text-dark-400"}`}
         >
           <Icon size={18} />
           <span>{label}</span>
@@ -212,7 +264,11 @@ const Navigation = ({ activeItem = "conversations", onNavigate, user }) => {
   };
 
   return (
-    <DesktopNav active={active} onNavigate={handleNavigate} studentUser={studentUser} />
+    <DesktopNav
+      active={active}
+      onNavigate={handleNavigate}
+      studentUser={studentUser}
+    />
   );
 };
 

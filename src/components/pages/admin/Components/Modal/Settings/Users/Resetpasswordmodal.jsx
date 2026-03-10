@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FiRefreshCw, FiSend } from "react-icons/fi";
-import Modal from "../../../../../../helpers/Modal"
+import Modal from "../../../../../../helpers/Modal";
 
 // =============================================================================
 // RESET PASSWORD MODAL — Backend Integration Notes
@@ -24,7 +24,7 @@ import Modal from "../../../../../../helpers/Modal"
 
 const ResetPasswordModal = ({ isOpen, onClose, onConfirm, user }) => {
   const [notifyManager, setNotifyManager] = useState(false);
-  const [loading, setLoading]             = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleConfirm = async () => {
     setLoading(true);
@@ -36,18 +36,22 @@ const ResetPasswordModal = ({ isOpen, onClose, onConfirm, user }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="sm" hideHeader>
       <div className="flex flex-col px-6 py-8 gap-5">
-
         {/* Icon + heading */}
         <div className="flex flex-col items-center text-center gap-3">
           <div className="size-11 rounded-2xl bg-primary/10 flex items-center justify-center">
             <FiRefreshCw size={18} className="text-primary" />
           </div>
           <div className="space-y-1.5">
-            <h2 className="text-sm font-bold text-slate-800">Send Password Reset?</h2>
-            <p className="text-xs text-slate-400 leading-relaxed max-w-[240px]">
-              An email with a secure link to reset their password will be sent to{" "}
-              <span className="font-medium text-slate-600">{user?.email ?? "the user"}</span>. The admin
-              cannot change passwords directly for security.
+            <h2 className="text-sm font-bold text-dark-800">
+              Send Password Reset?
+            </h2>
+            <p className="text-xs text-dark-400 leading-relaxed max-w-[240px]">
+              An email with a secure link to reset their password will be sent
+              to{" "}
+              <span className="font-medium text-dark-600">
+                {user?.email ?? "the user"}
+              </span>
+              . The admin cannot change passwords directly for security.
             </p>
           </div>
         </div>
@@ -61,11 +65,17 @@ const ResetPasswordModal = ({ isOpen, onClose, onConfirm, user }) => {
           >
             {notifyManager && (
               <svg width="8" height="6" viewBox="0 0 8 6" fill="none">
-                <path d="M1 3L3 5L7 1" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M1 3L3 5L7 1"
+                  stroke="white"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             )}
           </div>
-          <span className="text-[11px] text-slate-500 leading-relaxed">
+          <span className="text-[11px] text-dark-500 leading-relaxed">
             Send link to the manager in 24 hours for security purposes.
           </span>
         </label>
@@ -79,21 +89,21 @@ const ResetPasswordModal = ({ isOpen, onClose, onConfirm, user }) => {
               text-white text-sm font-semibold rounded-xl hover:bg-primary/90
               disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
           >
-            {loading
-              ? <span className="size-3.5 rounded-full border-2 border-white/40 border-t-white animate-spin" />
-              : <FiSend size={13} />
-            }
+            {loading ? (
+              <span className="size-3.5 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+            ) : (
+              <FiSend size={13} />
+            )}
             Send Reset Email
           </button>
           <button
             onClick={onClose}
-            className="w-full px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700
+            className="w-full px-4 py-2 text-sm font-medium text-dark-500 hover:text-dark-700
               hover:bg-slate-100 rounded-xl transition-all duration-150"
           >
             Cancel
           </button>
         </div>
-
       </div>
     </Modal>
   );

@@ -60,7 +60,9 @@ const Modal = ({
   // Close on Escape key
   useEffect(() => {
     if (!isOpen) return;
-    const handler = (e) => { if (e.key === "Escape") onClose(); };
+    const handler = (e) => {
+      if (e.key === "Escape") onClose();
+    };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [isOpen, onClose]);
@@ -68,7 +70,9 @@ const Modal = ({
   // Lock body scroll while open
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isOpen]);
 
   if (!isOpen) return null;
@@ -89,14 +93,14 @@ const Modal = ({
         {!hideHeader && (
           <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 shrink-0">
             {title ? (
-              <h2 className="text-sm font-bold text-slate-800">{title}</h2>
+              <h2 className="text-sm font-bold text-dark-800">{title}</h2>
             ) : (
               <span />
             )}
             <button
               onClick={onClose}
-              className="size-7 rounded-lg flex items-center justify-center text-slate-400
-                hover:text-slate-600 hover:bg-slate-100 transition-all duration-150"
+              className="size-7 rounded-lg flex items-center justify-center text-dark-400
+                hover:text-dark-600 hover:bg-slate-100 transition-all duration-150"
               aria-label="Close modal"
             >
               <FiX size={15} />
@@ -105,9 +109,7 @@ const Modal = ({
         )}
 
         {/* Scrollable body */}
-        <div className="flex-1 overflow-y-auto">
-          {children}
-        </div>
+        <div className="flex-1 overflow-y-auto">{children}</div>
       </div>
     </div>
   );

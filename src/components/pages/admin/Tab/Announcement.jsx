@@ -50,8 +50,12 @@ const buildColumns = ({ onEdit, onDelete }) => [
     label: "Announcement",
     render: (val, row) => (
       <div>
-        <p className="text-xs font-semibold text-slate-800 leading-tight">{val}</p>
-        <p className="text-[10px] text-slate-400 mt-0.5 leading-tight">{row.message}</p>
+        <p className="text-xs font-semibold text-dark-800 leading-tight">
+          {val}
+        </p>
+        <p className="text-[10px] text-dark-400 mt-0.5 leading-tight">
+          {row.message}
+        </p>
       </div>
     ),
   },
@@ -59,7 +63,7 @@ const buildColumns = ({ onEdit, onDelete }) => [
     key: "date",
     label: "Date",
     width: "120px",
-    render: (val) => <span className="text-xs text-slate-500">{val}</span>,
+    render: (val) => <span className="text-xs text-dark-500">{val}</span>,
   },
   {
     key: "actions",
@@ -69,7 +73,7 @@ const buildColumns = ({ onEdit, onDelete }) => [
       <div className="flex items-center gap-1">
         <button
           onClick={() => onEdit(row)}
-          className="size-7 rounded-lg flex items-center justify-center text-slate-400
+          className="size-7 rounded-lg flex items-center justify-center text-dark-400
             hover:text-primary hover:bg-primary/5 transition-all duration-150"
           title="Edit"
         >
@@ -77,7 +81,7 @@ const buildColumns = ({ onEdit, onDelete }) => [
         </button>
         <button
           onClick={() => onDelete(row)}
-          className="size-7 rounded-lg flex items-center justify-center text-slate-400
+          className="size-7 rounded-lg flex items-center justify-center text-dark-400
             hover:text-red-500 hover:bg-red-50 transition-all duration-150"
           title="Delete"
         >
@@ -90,11 +94,11 @@ const buildColumns = ({ onEdit, onDelete }) => [
 
 // ── Announcements Page ────────────────────────────────────────────────────────
 const Announcements = () => {
-  const [rows, setRows]             = useState(MOCK_ANNOUNCEMENTS);
-  const [form, setForm]             = useState(EMPTY_FORM);
-  const [loading, setLoading]       = useState(false);
-  const [editRow, setEditRow]       = useState(null);
-  const [deleteRow, setDeleteRow]   = useState(null);
+  const [rows, setRows] = useState(MOCK_ANNOUNCEMENTS);
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [loading, setLoading] = useState(false);
+  const [editRow, setEditRow] = useState(null);
+  const [deleteRow, setDeleteRow] = useState(null);
 
   const set = (key, val) => setForm((f) => ({ ...f, [key]: val }));
 
@@ -110,7 +114,11 @@ const Announcements = () => {
         id: Date.now(),
         title: form.title,
         message: form.message,
-        date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+        date: new Date().toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+        }),
       },
     ]);
     setLoading(false);
@@ -121,7 +129,11 @@ const Announcements = () => {
   const handleEditSave = async (data) => {
     // TODO: PUT /api/announcements/:data.id
     setRows((prev) =>
-      prev.map((r) => (r.id === data.id ? { ...r, title: data.title, message: data.message } : r))
+      prev.map((r) =>
+        r.id === data.id
+          ? { ...r, title: data.title, message: data.message }
+          : r,
+      ),
     );
   };
 
@@ -133,48 +145,52 @@ const Announcements = () => {
   };
 
   const COLUMNS = buildColumns({
-    onEdit:   (row) => setEditRow(row),
+    onEdit: (row) => setEditRow(row),
     onDelete: (row) => setDeleteRow(row),
   });
 
   return (
     <div className="flex flex-col h-full bg-slate-50 overflow-y-auto">
       <div className="px-4 sm:px-6 lg:px-8 py-6 max-w-screen-xl mx-auto w-full space-y-5">
-
         {/* ── Compose Card ── */}
         <div className="bg-white border border-slate-100 rounded-2xl overflow-hidden">
           <div className="px-6 pt-6 pb-2">
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-dark-900 tracking-tight">
               Post New Announcement
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Communicate updates, news, and maintenance alerts to all active users across the platform.
+            <p className="text-xs sm:text-sm text-dark-400 mt-1">
+              Communicate updates, news, and maintenance alerts to all active
+              users across the platform.
             </p>
           </div>
 
           <div className="px-6 pb-6 pt-4 space-y-4">
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-slate-600">Announcement Title</label>
+              <label className="text-xs font-semibold text-dark-600">
+                Announcement Title
+              </label>
               <input
                 type="text"
                 value={form.title}
                 onChange={(e) => set("title", e.target.value)}
                 placeholder="e.g. Scheduled System Maintenance"
                 className="w-full px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-xl
-                  text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-primary/40
+                  text-dark-700 placeholder:text-dark-400 focus:outline-none focus:border-primary/40
                   transition-colors duration-150"
               />
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-slate-600">Announcement Message</label>
+              <label className="text-xs font-semibold text-dark-600">
+                Announcement Message
+              </label>
               <textarea
                 value={form.message}
                 onChange={(e) => set("message", e.target.value)}
                 placeholder="Write your detailed message here... Markdown support enabled."
                 rows={5}
                 className="w-full resize-none px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-xl
-                  text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-primary/40
+                  text-dark-700 placeholder:text-dark-400 focus:outline-none focus:border-primary/40
                   transition-colors duration-150 leading-relaxed"
               />
             </div>
@@ -202,7 +218,6 @@ const Announcements = () => {
           rows={rows}
           emptyMessage="No announcements yet. Post one above."
         />
-
       </div>
 
       {/* ── Modals ── */}
@@ -218,7 +233,6 @@ const Announcements = () => {
         onClose={() => setDeleteRow(null)}
         onConfirm={handleDeleteConfirm}
       />
-
     </div>
   );
 };

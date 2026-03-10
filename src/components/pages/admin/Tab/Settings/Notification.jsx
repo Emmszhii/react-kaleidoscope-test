@@ -59,17 +59,17 @@ const EmailRow = ({ row, onDelete }) => (
   >
     {/* Mail icon */}
     <div className="size-8 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
-      <FiMail size={14} className="text-slate-400" />
+      <FiMail size={14} className="text-dark-400" />
     </div>
 
     {/* Email + meta */}
     <div className="flex-1 min-w-0">
-      <p className="text-xs font-semibold text-slate-800 truncate leading-tight">
+      <p className="text-xs font-semibold text-dark-800 truncate leading-tight">
         {row.email}
       </p>
       <div className="flex items-center gap-1.5 mt-0.5">
-        <span className="text-[10px] text-slate-400">{row.label}</span>
-        <span className="text-slate-300">·</span>
+        <span className="text-[10px] text-dark-400">{row.label}</span>
+        <span className="text-dark-300">·</span>
         {row.verified ? (
           <div className="flex items-center gap-1">
             <FiCheckCircle size={10} className="text-emerald-500" />
@@ -91,7 +91,7 @@ const EmailRow = ({ row, onDelete }) => (
     {/* Delete */}
     <button
       onClick={() => onDelete(row)}
-      className="size-7 rounded-lg flex items-center justify-center text-slate-300 hover:text-red-500 hover:bg-red-50 transition-all duration-150"
+      className="size-7 rounded-lg flex items-center justify-center text-dark-300 hover:text-red-500 hover:bg-red-50 transition-all duration-150"
       title="Remove email"
     >
       <FiTrash2 size={13} />
@@ -127,10 +127,10 @@ const Notifications = () => {
           {/* Card header */}
           <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-100 flex-wrap">
             <div>
-              <h1 className="text-sm font-bold text-slate-800">
+              <h1 className="text-sm font-bold text-dark-800">
                 Admin Email Addresses
               </h1>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-dark-400 mt-0.5">
                 System alerts will be sent to these verified addresses.
               </p>
             </div>
@@ -145,7 +145,7 @@ const Notifications = () => {
 
           {/* Email list */}
           {rows.length === 0 ? (
-            <div className="px-5 py-12 text-center text-sm text-slate-400">
+            <div className="px-5 py-12 text-center text-sm text-dark-400">
               No email addresses added yet.
             </div>
           ) : (

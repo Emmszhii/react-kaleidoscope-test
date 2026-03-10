@@ -48,29 +48,32 @@ import React from "react";
 //
 // =============================================================================
 
-
 // ── Status Badge ──────────────────────────────────────────────────────────────
 const STATUS_STYLES = {
-  Pending:  "bg-amber-50 text-amber-600 border border-amber-200",
+  Pending: "bg-amber-50 text-amber-600 border border-amber-200",
   Resolved: "bg-emerald-50 text-emerald-600 border border-emerald-200",
   Rejected: "bg-red-50 text-red-500 border border-red-200",
-  Active:   "bg-sky-50 text-sky-600 border border-sky-200",
-  Inactive: "bg-slate-100 text-slate-500 border border-slate-200",
+  Active: "bg-sky-50 text-sky-600 border border-sky-200",
+  Inactive: "bg-slate-100 text-dark-500 border border-slate-200",
 };
 
 export const StatusBadge = ({ status }) => (
   <span
     className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide
-      ${STATUS_STYLES[status] ?? "bg-slate-100 text-slate-500 border border-slate-200"}`}
+      ${STATUS_STYLES[status] ?? "bg-slate-100 text-dark-500 border border-slate-200"}`}
   >
     {status}
   </span>
 );
 
-
 // ── Avatar Cell ───────────────────────────────────────────────────────────────
 export const AvatarCell = ({ name, sub, avatar }) => {
-  const initials = name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
+  const initials = name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
   const colors = [
     "bg-sky-100 text-sky-600",
     "bg-violet-100 text-violet-600",
@@ -82,17 +85,26 @@ export const AvatarCell = ({ name, sub, avatar }) => {
 
   return (
     <div className="flex items-center gap-2.5">
-      <div className={`size-8 rounded-full shrink-0 flex items-center justify-center text-[11px] font-bold overflow-hidden ${color}`}>
-        {avatar ? <img src={avatar} alt={name} className="size-full object-cover" /> : initials}
+      <div
+        className={`size-8 rounded-full shrink-0 flex items-center justify-center text-[11px] font-bold overflow-hidden ${color}`}
+      >
+        {avatar ? (
+          <img src={avatar} alt={name} className="size-full object-cover" />
+        ) : (
+          initials
+        )}
       </div>
       <div className="min-w-0">
-        <p className="text-xs font-semibold text-slate-800 leading-tight truncate">{name}</p>
-        {sub && <p className="text-[10px] text-slate-400 truncate mt-0.5">{sub}</p>}
+        <p className="text-xs font-semibold text-dark-800 leading-tight truncate">
+          {name}
+        </p>
+        {sub && (
+          <p className="text-[10px] text-dark-400 truncate mt-0.5">{sub}</p>
+        )}
       </div>
     </div>
   );
 };
-
 
 // ── Main Table ────────────────────────────────────────────────────────────────
 /**
@@ -112,7 +124,6 @@ const Table = ({
     <div className="flex flex-col bg-white border border-slate-100 rounded-2xl overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left">
-
           {/* Head */}
           <thead>
             <tr className="border-b border-slate-100 bg-slate-50/60">
@@ -120,7 +131,7 @@ const Table = ({
                 <th
                   key={col.key}
                   style={col.width ? { width: col.width } : undefined}
-                  className="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-slate-400 whitespace-nowrap"
+                  className="px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-dark-400 whitespace-nowrap"
                 >
                   {col.label}
                 </th>
@@ -131,42 +142,52 @@ const Table = ({
           {/* Body */}
           <tbody>
             {/* Loading skeleton — shown while API call is in progress */}
-            {loading && (
+            {loading &&
               Array.from({ length: 4 }).map((_, i) => (
-                <tr key={`skel-${i}`} className="border-b border-slate-50 last:border-0">
+                <tr
+                  key={`skel-${i}`}
+                  className="border-b border-slate-50 last:border-0"
+                >
                   {columns.map((col) => (
                     <td key={col.key} className="px-4 py-3.5">
                       <div className="h-3 rounded-full bg-slate-100 animate-pulse w-3/4" />
                     </td>
                   ))}
                 </tr>
-              ))
-            )}
+              ))}
 
             {/* Empty state — shown when API returns an empty array */}
             {!loading && rows.length === 0 && (
               <tr>
-                <td colSpan={columns.length} className="px-4 py-12 text-center text-sm text-slate-400">
+                <td
+                  colSpan={columns.length}
+                  className="px-4 py-12 text-center text-sm text-dark-400"
+                >
                   {emptyMessage}
                 </td>
               </tr>
             )}
 
             {/* Data rows — map over rows returned from the API */}
-            {!loading && rows.map((row, i) => (
-              <tr
-                key={row.id ?? i}
-                className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors duration-100"
-              >
-                {columns.map((col) => (
-                  <td key={col.key} className="px-4 py-3 text-sm text-slate-600 align-middle">
-                    {col.render ? col.render(row[col.key], row) : (row[col.key] ?? "—")}
-                  </td>
-                ))}
-              </tr>
-            ))}
+            {!loading &&
+              rows.map((row, i) => (
+                <tr
+                  key={row.id ?? i}
+                  className="border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors duration-100"
+                >
+                  {columns.map((col) => (
+                    <td
+                      key={col.key}
+                      className="px-4 py-3 text-sm text-dark-600 align-middle"
+                    >
+                      {col.render
+                        ? col.render(row[col.key], row)
+                        : (row[col.key] ?? "—")}
+                    </td>
+                  ))}
+                </tr>
+              ))}
           </tbody>
-
         </table>
       </div>
     </div>

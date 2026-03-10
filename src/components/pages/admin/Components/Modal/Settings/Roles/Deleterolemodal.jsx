@@ -33,7 +33,6 @@ const DeleteRoleModal = ({ isOpen, onClose, onConfirm, role }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="sm" hideHeader>
       <div className="flex flex-col items-center text-center px-6 py-8 gap-4">
-
         {/* Icon */}
         <div className="size-11 rounded-2xl bg-red-50 flex items-center justify-center">
           <FiAlertTriangle size={20} className="text-red-500" />
@@ -41,10 +40,11 @@ const DeleteRoleModal = ({ isOpen, onClose, onConfirm, role }) => {
 
         {/* Copy */}
         <div className="space-y-1.5">
-          <h2 className="text-sm font-bold text-slate-800">Delete Role</h2>
-          <p className="text-xs text-slate-400 leading-relaxed max-w-[250px]">
-            Are you sure you want to delete this role? This action cannot be undone. All users currently
-            assigned to this role will lose their associated permissions.
+          <h2 className="text-sm font-bold text-dark-800">Delete Role</h2>
+          <p className="text-xs text-dark-400 leading-relaxed max-w-[250px]">
+            Are you sure you want to delete this role? This action cannot be
+            undone. All users currently assigned to this role will lose their
+            associated permissions.
           </p>
         </div>
 
@@ -57,12 +57,14 @@ const DeleteRoleModal = ({ isOpen, onClose, onConfirm, role }) => {
               text-white text-sm font-semibold rounded-xl hover:bg-red-600
               disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
           >
-            {loading && <span className="size-3.5 rounded-full border-2 border-white/40 border-t-white animate-spin" />}
+            {loading && (
+              <span className="size-3.5 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+            )}
             Delete Role
           </button>
           <button
             onClick={onClose}
-            className="w-full px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700
+            className="w-full px-4 py-2 text-sm font-medium text-dark-500 hover:text-dark-700
               hover:bg-slate-100 rounded-xl transition-all duration-150"
           >
             Cancel
@@ -70,11 +72,10 @@ const DeleteRoleModal = ({ isOpen, onClose, onConfirm, role }) => {
         </div>
 
         {/* Security note */}
-        <div className="flex items-center gap-1.5 text-[10px] text-slate-400">
+        <div className="flex items-center gap-1.5 text-[10px] text-dark-400">
           <FiShield size={11} />
           <span>Security Confirmation</span>
         </div>
-
       </div>
     </Modal>
   );

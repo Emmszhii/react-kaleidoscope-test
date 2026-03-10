@@ -48,7 +48,6 @@ const DeleteAnswerModal = ({ isOpen, onClose, onConfirm }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} size="sm" hideHeader>
       <div className="flex flex-col items-center text-center px-6 py-8 gap-4">
-
         {/* Icon */}
         <div className="size-12 rounded-2xl bg-red-50 flex items-center justify-center">
           <FiAlertTriangle size={22} className="text-red-500" />
@@ -56,11 +55,12 @@ const DeleteAnswerModal = ({ isOpen, onClose, onConfirm }) => {
 
         {/* Copy */}
         <div className="space-y-1.5">
-          <h2 className="text-sm font-bold text-slate-800 leading-snug">
+          <h2 className="text-sm font-bold text-dark-800 leading-snug">
             Are you sure you want to delete this answer?
           </h2>
-          <p className="text-xs text-slate-400 leading-relaxed max-w-[260px]">
-            This action cannot be undone. The trigger phrases and its associated response will be permanently removed.
+          <p className="text-xs text-dark-400 leading-relaxed max-w-[260px]">
+            This action cannot be undone. The trigger phrases and its associated
+            response will be permanently removed.
           </p>
         </div>
 
@@ -68,7 +68,7 @@ const DeleteAnswerModal = ({ isOpen, onClose, onConfirm }) => {
         <div className="flex items-center justify-center gap-3 pt-1 w-full">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2.5 text-sm font-medium text-slate-600 bg-white
+            className="flex-1 px-4 py-2.5 text-sm font-medium text-dark-600 bg-white
               border border-slate-200 rounded-xl hover:bg-slate-50 transition-all duration-150"
           >
             Cancel
@@ -86,7 +86,6 @@ const DeleteAnswerModal = ({ isOpen, onClose, onConfirm }) => {
             Delete Answer
           </button>
         </div>
-
       </div>
     </Modal>
   );

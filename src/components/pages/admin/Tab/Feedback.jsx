@@ -9,7 +9,8 @@ const ALL_TICKETS = [
     id: 1,
     student: { name: "Alex Johnson", avatar: null },
     question: "How do I reset my portal password after hours?",
-    answer: "I'm sorry, I don't understand that. Please wait for an admin to assist you.",
+    answer:
+      "I'm sorry, I don't understand that. Please wait for an admin to assist you.",
     submittedAt: "45 minutes ago",
     status: "Pending",
     date: "Oct 24, 2023",
@@ -36,7 +37,8 @@ const ALL_TICKETS = [
     id: 4,
     student: { name: "Ben Carter", avatar: null },
     question: "Can I retake a failed elective subject?",
-    answer: "Retaking subjects depends on your current standing and course load.",
+    answer:
+      "Retaking subjects depends on your current standing and course load.",
     submittedAt: "2 days ago",
     status: "Resolved",
     date: "Oct 17, 2023",
@@ -54,7 +56,8 @@ const ALL_TICKETS = [
     id: 6,
     student: { name: "Carlos Reyes", avatar: null },
     question: "What are the requirements for shifting courses?",
-    answer: "To shift courses, you need to submit a formal request to your dean.",
+    answer:
+      "To shift courses, you need to submit a formal request to your dean.",
     submittedAt: "4 days ago",
     status: "Resolved",
     date: "Oct 13, 2023",
@@ -80,14 +83,18 @@ const Feedback = () => {
       key: "question",
       label: "Question Asked",
       render: (val) => (
-        <span className="text-xs text-slate-600 leading-relaxed line-clamp-2 max-w-[200px] block">{val}</span>
+        <span className="text-xs text-dark-600 leading-relaxed line-clamp-2 max-w-[200px] block">
+          {val}
+        </span>
       ),
     },
     {
       key: "answer",
       label: "Chatbot Answer",
       render: (val) => (
-        <span className="text-xs text-slate-400 italic leading-relaxed line-clamp-2 max-w-[180px] block">{val}</span>
+        <span className="text-xs text-dark-400 italic leading-relaxed line-clamp-2 max-w-[180px] block">
+          {val}
+        </span>
       ),
     },
     {
@@ -100,7 +107,7 @@ const Feedback = () => {
       key: "date",
       label: "Date",
       width: "100px",
-      render: (val) => <span className="text-xs text-slate-500">{val}</span>,
+      render: (val) => <span className="text-xs text-dark-500">{val}</span>,
     },
     {
       key: "actions",
@@ -109,7 +116,7 @@ const Feedback = () => {
       render: (_, row) => (
         <button
           onClick={() => setSelectedTicket(row)}
-          className="size-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary hover:bg-primary/5 transition-all duration-150"
+          className="size-7 rounded-lg flex items-center justify-center text-dark-400 hover:text-primary hover:bg-primary/5 transition-all duration-150"
           title="Respond to ticket"
         >
           <FiCornerUpLeft size={14} />
@@ -121,15 +128,14 @@ const Feedback = () => {
   return (
     <div className="flex flex-col h-full bg-slate-50 overflow-y-auto">
       <div className="px-4 sm:px-6 lg:px-8 py-6 max-w-screen-xl mx-auto w-full space-y-5">
-
         {/* Header */}
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-dark-900 tracking-tight">
             Unsatisfied Chatbot Responses
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl">
-            Review queries where students indicated the chatbot answer was unhelpful. Improve AI
-            accuracy by addressing these gaps.
+          <p className="text-xs sm:text-sm text-dark-400 mt-1 max-w-xl">
+            Review queries where students indicated the chatbot answer was
+            unhelpful. Improve AI accuracy by addressing these gaps.
           </p>
         </div>
 
@@ -139,7 +145,6 @@ const Feedback = () => {
           rows={ALL_TICKETS}
           emptyMessage="No unsatisfied responses found."
         />
-
       </div>
 
       {/* Reply Modal */}

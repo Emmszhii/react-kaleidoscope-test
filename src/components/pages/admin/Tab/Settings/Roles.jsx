@@ -1,7 +1,13 @@
 import React, { useState } from "react";
-import { FiShield, FiEdit2, FiTrash2, FiPlus, FiAlertCircle } from "react-icons/fi";
+import {
+  FiShield,
+  FiEdit2,
+  FiTrash2,
+  FiPlus,
+  FiAlertCircle,
+} from "react-icons/fi";
 import AddEditRoleModal from "../../Components/Modal/Settings/Roles/Addeditrolemodal.jsx";
-import DeleteRoleModal  from "../../Components/Modal/Settings/Roles/Deleterolemodal.jsx";
+import DeleteRoleModal from "../../Components/Modal/Settings/Roles/Deleterolemodal.jsx";
 
 // =============================================================================
 // ROLES PAGE — Backend Integration Notes
@@ -29,7 +35,8 @@ const MOCK_ROLES = [
   {
     id: 1,
     name: "Admin",
-    description: "Full access to all system features, security settings, and financial logs.",
+    description:
+      "Full access to all system features, security settings, and financial logs.",
     userCount: 2,
   },
   {
@@ -59,8 +66,12 @@ const RoleRow = ({ role, onEdit, onDelete }) => {
         </div>
         {/* Text */}
         <div className="min-w-0">
-          <p className="text-xs font-bold text-slate-800 leading-tight">{role.name}</p>
-          <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">{role.description}</p>
+          <p className="text-xs font-bold text-dark-800 leading-tight">
+            {role.name}
+          </p>
+          <p className="text-[11px] text-dark-400 mt-0.5 leading-relaxed">
+            {role.description}
+          </p>
         </div>
       </div>
 
@@ -68,7 +79,7 @@ const RoleRow = ({ role, onEdit, onDelete }) => {
       <div className="flex items-center gap-1 shrink-0 mt-0.5">
         <button
           onClick={() => onEdit(role)}
-          className="size-7 rounded-lg flex items-center justify-center text-slate-400
+          className="size-7 rounded-lg flex items-center justify-center text-dark-400
             hover:text-primary hover:bg-primary/5 transition-all duration-150"
           title="Edit role"
         >
@@ -78,11 +89,14 @@ const RoleRow = ({ role, onEdit, onDelete }) => {
           onClick={() => !isProtected && onDelete(role)}
           disabled={isProtected}
           className={`size-7 rounded-lg flex items-center justify-center transition-all duration-150
-            ${isProtected
-              ? "text-slate-200 cursor-not-allowed"
-              : "text-slate-400 hover:text-red-500 hover:bg-red-50"
+            ${
+              isProtected
+                ? "text-dark-200 cursor-not-allowed"
+                : "text-dark-400 hover:text-red-500 hover:bg-red-50"
             }`}
-          title={isProtected ? "Cannot delete — users are assigned" : "Delete role"}
+          title={
+            isProtected ? "Cannot delete — users are assigned" : "Delete role"
+          }
         >
           <FiTrash2 size={13} />
         </button>
@@ -93,9 +107,9 @@ const RoleRow = ({ role, onEdit, onDelete }) => {
 
 // ── Roles Page ────────────────────────────────────────────────────────────────
 const Roles = () => {
-  const [rows, setRows]           = useState(MOCK_ROLES);
-  const [editRow, setEditRow]     = useState(null);
-  const [addOpen, setAddOpen]     = useState(false);
+  const [rows, setRows] = useState(MOCK_ROLES);
+  const [editRow, setEditRow] = useState(null);
+  const [addOpen, setAddOpen] = useState(false);
   const [deleteRow, setDeleteRow] = useState(null);
 
   const hasProtectedSelected = deleteRow?.userCount > 0;
@@ -104,10 +118,24 @@ const Roles = () => {
   const handleSave = async (data) => {
     if (data.id) {
       // TODO: PUT /api/roles/:data.id
-      setRows((prev) => prev.map((r) => r.id === data.id ? { ...r, name: data.name, description: data.description } : r));
+      setRows((prev) =>
+        prev.map((r) =>
+          r.id === data.id
+            ? { ...r, name: data.name, description: data.description }
+            : r,
+        ),
+      );
     } else {
       // TODO: POST /api/roles
-      setRows((prev) => [...prev, { id: Date.now(), name: data.name, description: data.description, userCount: 0 }]);
+      setRows((prev) => [
+        ...prev,
+        {
+          id: Date.now(),
+          name: data.name,
+          description: data.description,
+          userCount: 0,
+        },
+      ]);
     }
   };
 
@@ -120,14 +148,15 @@ const Roles = () => {
   return (
     <div className="flex flex-col h-full bg-slate-50 overflow-y-auto">
       <div className="px-4 sm:px-6 lg:px-8 py-6 max-w-screen-xl mx-auto w-full space-y-5">
-
         {/* ── Header ── */}
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Roles</h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Create and manage access levels for your team. Assign permissions to roles to control what
-              users can see and do in the dashboard.
+            <h1 className="text-xl sm:text-2xl font-bold text-dark-900 tracking-tight">
+              Roles
+            </h1>
+            <p className="text-xs sm:text-sm text-dark-400 mt-1">
+              Create and manage access levels for your team. Assign permissions
+              to roles to control what users can see and do in the dashboard.
             </p>
           </div>
           <button
@@ -145,15 +174,23 @@ const Roles = () => {
           {/* Column headers */}
           <div className="grid grid-cols-[1fr_auto] px-4 py-3 border-b border-slate-100 bg-slate-50/60">
             <div className="flex gap-8">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Role Name</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Description</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-dark-400">
+                Role Name
+              </span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-dark-400">
+                Description
+              </span>
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Actions</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-dark-400">
+              Actions
+            </span>
           </div>
 
           {/* Rows */}
           {rows.length === 0 ? (
-            <div className="px-4 py-12 text-center text-sm text-slate-400">No roles found.</div>
+            <div className="px-4 py-12 text-center text-sm text-dark-400">
+              No roles found.
+            </div>
           ) : (
             rows.map((role) => (
               <RoleRow
@@ -170,23 +207,26 @@ const Roles = () => {
             <div className="flex items-center gap-2 px-4 py-3 bg-amber-50 border-t border-amber-100">
               <FiAlertCircle size={13} className="text-amber-500 shrink-0" />
               <p className="text-[11px] text-amber-600 font-medium">
-                Roles cannot be edited or deleted while users are currently assigned.
+                Roles cannot be edited or deleted while users are currently
+                assigned.
               </p>
             </div>
           )}
         </div>
 
         {/* Row count */}
-        <p className="text-[11px] text-slate-400">
+        <p className="text-[11px] text-dark-400">
           Showing 1–{rows.length} of {rows.length} roles
         </p>
-
       </div>
 
       {/* ── Modals ── */}
       <AddEditRoleModal
         isOpen={addOpen || !!editRow}
-        onClose={() => { setAddOpen(false); setEditRow(null); }}
+        onClose={() => {
+          setAddOpen(false);
+          setEditRow(null);
+        }}
         row={editRow}
         onSave={handleSave}
       />
@@ -197,7 +237,6 @@ const Roles = () => {
         onConfirm={handleDelete}
         role={deleteRow}
       />
-
     </div>
   );
 };

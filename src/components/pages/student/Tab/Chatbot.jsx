@@ -31,7 +31,8 @@ const INITIAL_MESSAGES = [
         You have{" "}
         <span className="text-primary font-semibold">Computer Science 101</span>{" "}
         with Dr. Aris starting in 15 minutes. It's located in{" "}
-        <span className="text-primary font-semibold">Building 4, Room 202</span>.
+        <span className="text-primary font-semibold">Building 4, Room 202</span>
+        .
       </>
     ),
     mapImage: "https://placehold.co/200x100/e2f4f5/019FAB?text=Building+4+Map",
@@ -45,7 +46,14 @@ const INITIAL_MESSAGES = [
 // ── Avatars ──────────────────────────────────────────────────────────────────
 const BotAvatar = () => (
   <div className="size-8 rounded-full bg-primary/15 border border-primary/20 flex items-center justify-center shrink-0">
-    <img src="/logo.png" alt="bot" className="size-4 object-contain" onError={(e) => { e.target.style.display = 'none'; }} />
+    <img
+      src="/logo.png"
+      alt="bot"
+      className="size-4 object-contain"
+      onError={(e) => {
+        e.target.style.display = "none";
+      }}
+    />
     <span className="text-primary text-xs font-bold hidden only:block">K</span>
   </div>
 );
@@ -55,7 +63,7 @@ const UserAvatar = () => (
     {USER_AVATAR ? (
       <img src={USER_AVATAR} alt="user" className="size-full object-cover" />
     ) : (
-      <span className="text-[10px] font-bold text-slate-500">AC</span>
+      <span className="text-[10px] font-bold text-dark-500">AC</span>
     )}
   </div>
 );
@@ -66,14 +74,14 @@ const BotBubble = ({ msg, onHelpful }) => (
     <BotAvatar />
     <div className="space-y-1">
       {msg.type === "text" && (
-        <div className="bg-white border border-slate-100 shadow-sm rounded-2xl rounded-bl-sm px-4 py-3 text-sm text-slate-700 leading-relaxed">
+        <div className="bg-white border border-slate-100 shadow-sm rounded-2xl rounded-bl-sm px-4 py-3 text-sm text-dark-700 leading-relaxed">
           {msg.text}
         </div>
       )}
 
       {msg.type === "rich" && (
-        <div className="bg-white border border-slate-100 shadow-sm rounded-2xl rounded-bl-sm px-4 py-3 space-y-2.5 text-sm text-slate-700 leading-relaxed">
-          <p className="font-medium text-slate-800">{msg.text}</p>
+        <div className="bg-white border border-slate-100 shadow-sm rounded-2xl rounded-bl-sm px-4 py-3 space-y-2.5 text-sm text-dark-700 leading-relaxed">
+          <p className="font-medium text-dark-800">{msg.text}</p>
           <p>{msg.body}</p>
           {/* Map card */}
           <div className="rounded-xl overflow-hidden border border-slate-200 w-fit">
@@ -83,15 +91,18 @@ const BotBubble = ({ msg, onHelpful }) => (
               className="w-[200px] h-[100px] object-cover"
             />
             <div className="px-3 py-2 bg-slate-50 border-t border-slate-200 flex items-center gap-1">
-              <span className="text-xs text-slate-500">{msg.mapLabel}</span>
-              <a href={msg.mapLink} className="text-xs text-primary font-semibold hover:underline ml-1">
+              <span className="text-xs text-dark-500">{msg.mapLabel}</span>
+              <a
+                href={msg.mapLink}
+                className="text-xs text-primary font-semibold hover:underline ml-1"
+              >
                 View Map ↗
               </a>
             </div>
           </div>
           {/* Helpful */}
           <div className="flex items-center gap-3 pt-1 border-t border-slate-100">
-            <span className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
+            <span className="text-[10px] uppercase tracking-wider text-dark-400 font-semibold">
               Was this helpful?
             </span>
             <button
@@ -99,7 +110,7 @@ const BotBubble = ({ msg, onHelpful }) => (
               className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-lg transition-all ${
                 msg.helpful === true
                   ? "bg-primary/10 text-primary"
-                  : "text-slate-400 hover:text-primary hover:bg-primary/5"
+                  : "text-dark-400 hover:text-primary hover:bg-primary/5"
               }`}
             >
               <FiThumbsUp size={12} /> Yes
@@ -109,7 +120,7 @@ const BotBubble = ({ msg, onHelpful }) => (
               className={`flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-lg transition-all ${
                 msg.helpful === false
                   ? "bg-red-50 text-red-400"
-                  : "text-slate-400 hover:text-red-400 hover:bg-red-50"
+                  : "text-dark-400 hover:text-red-400 hover:bg-red-50"
               }`}
             >
               <FiThumbsDown size={12} /> No
@@ -118,7 +129,7 @@ const BotBubble = ({ msg, onHelpful }) => (
         </div>
       )}
 
-      <p className="text-[10px] text-slate-400 pl-1">{msg.time}</p>
+      <p className="text-[10px] text-dark-400 pl-1">{msg.time}</p>
     </div>
   </div>
 );
@@ -130,10 +141,8 @@ const UserBubble = ({ msg }) => (
         {msg.text}
       </div>
       <div className="flex items-center gap-1 pr-1">
-        <p className="text-[10px] text-slate-400">{msg.time}</p>
-        {msg.delivered && (
-          <span className="text-[10px] text-primary">✓✓</span>
-        )}
+        <p className="text-[10px] text-dark-400">{msg.time}</p>
+        {msg.delivered && <span className="text-[10px] text-primary">✓✓</span>}
       </div>
     </div>
     <UserAvatar />
@@ -172,7 +181,10 @@ const Chatbot = () => {
     const trimmed = input.trim();
     if (!trimmed) return;
 
-    const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    const now = new Date().toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
     const userMsg = {
       id: Date.now(),
       role: "user",
@@ -195,7 +207,10 @@ const Chatbot = () => {
           role: "bot",
           type: "text",
           text: "I'm looking into that for you. Is there anything else I can help with?",
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          time: new Date().toLocaleTimeString([], {
+            hour: "2-digit",
+            minute: "2-digit",
+          }),
         },
       ]);
     }, 1800);
@@ -203,24 +218,28 @@ const Chatbot = () => {
 
   const handleHelpful = (id, value) => {
     setMessages((prev) =>
-      prev.map((m) => (m.id === id ? { ...m, helpful: value } : m))
+      prev.map((m) => (m.id === id ? { ...m, helpful: value } : m)),
     );
   };
 
   return (
     <div className="flex flex-col h-full bg-slate-50">
-
       {/* ── Header ── */}
       <div className="flex items-center gap-3 px-6 py-4 bg-white border-b border-slate-100 shrink-0">
         <div className="size-8 rounded-full bg-primary/10 flex items-center justify-center">
-          <img src="/logo.png" alt="bot" className="size-4 object-contain" onError={() => {}} />
+          <img
+            src="/logo.png"
+            alt="bot"
+            className="size-4 object-contain"
+            onError={() => {}}
+          />
         </div>
         <div>
-          <h2 className="text-sm font-bold text-slate-800">Academic Bot</h2>
+          <h2 className="text-sm font-bold text-dark-800">Academic Bot</h2>
         </div>
         <span className="ml-auto flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-[11px] text-slate-400">Online</span>
+          <span className="text-[11px] text-dark-400">Online</span>
         </span>
       </div>
 
@@ -229,7 +248,7 @@ const Chatbot = () => {
         {/* Date divider */}
         <div className="flex items-center gap-3">
           <div className="flex-1 h-px bg-slate-200" />
-          <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-400 px-2">
+          <span className="text-[10px] font-semibold uppercase tracking-widest text-dark-400 px-2">
             Today
           </span>
           <div className="flex-1 h-px bg-slate-200" />
@@ -240,7 +259,7 @@ const Chatbot = () => {
             <BotBubble key={msg.id} msg={msg} onHelpful={handleHelpful} />
           ) : (
             <UserBubble key={msg.id} msg={msg} />
-          )
+          ),
         )}
 
         {isTyping && <TypingIndicator />}
@@ -251,13 +270,13 @@ const Chatbot = () => {
       <div className="px-4 pb-4 pt-2 bg-white border-t border-slate-100 shrink-0">
         <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5">
           <input
-            className="flex-1 bg-transparent text-sm text-slate-700 placeholder:text-slate-400 outline-none border-none"
+            className="flex-1 bg-transparent text-sm text-dark-700 placeholder:text-dark-400 outline-none border-none"
             placeholder="Type your question here..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSend()}
           />
-          <button className="text-slate-400 hover:text-primary transition-colors p-1">
+          <button className="text-dark-400 hover:text-primary transition-colors p-1">
             <BsEmojiSmile size={18} />
           </button>
           <button
@@ -268,8 +287,9 @@ const Chatbot = () => {
             <FiSend size={14} />
           </button>
         </div>
-        <p className="text-center text-[10px] text-slate-400 mt-2">
-          Kaleidoscope Academic Bot can make mistakes. Verify important info with your advisor.
+        <p className="text-center text-[10px] text-dark-400 mt-2">
+          Kaleidoscope Academic Bot can make mistakes. Verify important info
+          with your advisor.
         </p>
       </div>
     </div>

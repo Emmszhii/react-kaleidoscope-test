@@ -79,18 +79,16 @@ const ModalReply = ({ isOpen, onClose, ticket }) => {
   return (
     <Modal isOpen={isOpen} onClose={handleDiscard} size="md" hideHeader>
       <div className="flex flex-col">
-
         {/* ── Close button (top-right, floating) ── */}
         <button
           onClick={handleDiscard}
           className="absolute top-2 right-6 size-7 rounded-lg flex items-center justify-center
-            text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all duration-150 z-10"
+            text-dark-400 hover:text-dark-600 hover:bg-slate-100 transition-all duration-150 z-10"
         >
           ✕
         </button>
 
         <div className="px-6 pt-10 pb-5 space-y-4">
-
           {/* ── Student's Question ── */}
           <div className="rounded-xl border border-slate-100 bg-slate-50/60 px-4 py-4 space-y-2">
             <div className="flex items-center gap-1.5">
@@ -99,23 +97,25 @@ const ModalReply = ({ isOpen, onClose, ticket }) => {
                 Student's Question
               </span>
             </div>
-            <p className="text-sm font-semibold text-slate-800 leading-snug">
+            <p className="text-sm font-semibold text-dark-800 leading-snug">
               "{ticket.question}"
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-dark-400">
               Submitted {ticket.submittedAt ?? "recently"} by{" "}
-              <span className="font-medium text-slate-500">{ticket.student?.name}</span>
+              <span className="font-medium text-dark-500">
+                {ticket.student?.name}
+              </span>
             </p>
 
             {/* Chatbot's original response */}
             <div className="mt-1 rounded-lg border border-slate-200 bg-white px-3.5 py-3 space-y-1.5">
               <div className="flex items-center gap-1.5">
-                <FiCpu size={11} className="text-slate-400" />
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                <FiCpu size={11} className="text-dark-400" />
+                <span className="text-[10px] font-bold uppercase tracking-widest text-dark-400">
                   Chatbot's Original Response
                 </span>
               </div>
-              <p className="text-xs text-slate-600 leading-relaxed italic">
+              <p className="text-xs text-dark-600 leading-relaxed italic">
                 "{ticket.answer}"
               </p>
             </div>
@@ -123,26 +123,27 @@ const ModalReply = ({ isOpen, onClose, ticket }) => {
 
           {/* ── Admin Response ── */}
           <div className="space-y-2">
-            <label className="text-sm font-bold text-slate-800">Admin Response</label>
+            <label className="text-sm font-bold text-dark-800">
+              Admin Response
+            </label>
             <textarea
               value={reply}
               onChange={(e) => setReply(e.target.value)}
               placeholder="Type your detailed response here..."
               rows={5}
               className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/60
-                px-4 py-3 text-sm text-slate-700 placeholder:text-slate-400
+                px-4 py-3 text-sm text-dark-700 placeholder:text-dark-400
                 focus:outline-none focus:border-primary/40 focus:bg-white
                 transition-all duration-150 leading-relaxed"
             />
           </div>
-
         </div>
 
         {/* ── Footer ── */}
         <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-100 bg-white rounded-b-2xl">
           <button
             onClick={handleDiscard}
-            className="px-4 py-2 text-sm font-medium text-slate-500 hover:text-slate-700
+            className="px-4 py-2 text-sm font-medium text-dark-500 hover:text-dark-700
               hover:bg-slate-100 rounded-xl transition-all duration-150"
           >
             Discard
@@ -162,7 +163,6 @@ const ModalReply = ({ isOpen, onClose, ticket }) => {
             Send Reply
           </button>
         </div>
-
       </div>
     </Modal>
   );

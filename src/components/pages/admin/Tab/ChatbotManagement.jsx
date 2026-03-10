@@ -1,5 +1,13 @@
 import React, { useState } from "react";
-import { FiPlus, FiSearch, FiEdit2, FiTrash2, FiChevronDown, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import {
+  FiPlus,
+  FiSearch,
+  FiEdit2,
+  FiTrash2,
+  FiChevronDown,
+  FiChevronLeft,
+  FiChevronRight,
+} from "react-icons/fi";
 import Table from "../components/Table/Table";
 import AddEditAnswerModal from "../Components/Modal/ChatbotManagement/Addeditanswermodal";
 import DeleteAnswerModal from "../Components/Modal/ChatbotManagement/Deleteanswermodal";
@@ -41,7 +49,13 @@ import DeleteAnswerModal from "../Components/Modal/ChatbotManagement/Deleteanswe
 //
 // =============================================================================
 
-const CATEGORIES = ["All Categories", "Public", "General", "Private", "Internal"];
+const CATEGORIES = [
+  "All Categories",
+  "Public",
+  "General",
+  "Private",
+  "Internal",
+];
 
 const MOCK_DATA = [
   {
@@ -114,15 +128,17 @@ const ITEMS_PER_PAGE = 4;
 
 // ── Category Badge ────────────────────────────────────────────────────────────
 const CATEGORY_STYLES = {
-  Public:   "bg-emerald-50 text-emerald-600 border border-emerald-200",
-  General:  "bg-sky-50 text-sky-600 border border-sky-200",
-  Private:  "bg-violet-50 text-violet-600 border border-violet-200",
+  Public: "bg-emerald-50 text-emerald-600 border border-emerald-200",
+  General: "bg-sky-50 text-sky-600 border border-sky-200",
+  Private: "bg-violet-50 text-violet-600 border border-violet-200",
   Internal: "bg-amber-50 text-amber-600 border border-amber-200",
 };
 
 const CategoryBadge = ({ category }) => (
-  <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold
-    ${CATEGORY_STYLES[category] ?? "bg-slate-100 text-slate-500 border border-slate-200"}`}>
+  <span
+    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold
+    ${CATEGORY_STYLES[category] ?? "bg-slate-100 text-dark-500 border border-slate-200"}`}
+  >
     {category}
   </span>
 );
@@ -131,7 +147,10 @@ const CategoryBadge = ({ category }) => (
 const KeywordChips = ({ keywords = [] }) => (
   <div className="flex flex-wrap gap-1">
     {keywords.map((kw) => (
-      <span key={kw} className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-100 text-slate-500 tracking-wide">
+      <span
+        key={kw}
+        className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-slate-100 text-dark-500 tracking-wide"
+      >
         {kw}
       </span>
     ))}
@@ -146,7 +165,7 @@ const Pagination = ({ current, total, onPageChange }) => {
       <button
         onClick={() => onPageChange(Math.max(1, current - 1))}
         disabled={current === 1}
-        className="px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-500 hover:bg-slate-100
+        className="px-2.5 py-1.5 text-xs font-medium rounded-lg text-dark-500 hover:bg-slate-100
           disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1"
       >
         <FiChevronLeft size={12} /> Previous
@@ -156,7 +175,7 @@ const Pagination = ({ current, total, onPageChange }) => {
           key={p}
           onClick={() => onPageChange(p)}
           className={`size-7 rounded-lg text-xs font-semibold transition-all duration-150
-            ${current === p ? "bg-primary text-white shadow-sm" : "text-slate-500 hover:bg-slate-100"}`}
+            ${current === p ? "bg-primary text-white shadow-sm" : "text-dark-500 hover:bg-slate-100"}`}
         >
           {p}
         </button>
@@ -164,7 +183,7 @@ const Pagination = ({ current, total, onPageChange }) => {
       <button
         onClick={() => onPageChange(Math.min(total, current + 1))}
         disabled={current === total}
-        className="px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-500 hover:bg-slate-100
+        className="px-2.5 py-1.5 text-xs font-medium rounded-lg text-dark-500 hover:bg-slate-100
           disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-1"
       >
         Next <FiChevronRight size={12} />
@@ -179,7 +198,9 @@ const buildColumns = ({ onEdit, onDelete }) => [
     key: "question",
     label: "Question",
     render: (val) => (
-      <p className="text-xs font-semibold text-slate-700 leading-snug max-w-[180px]">{val}</p>
+      <p className="text-xs font-semibold text-dark-700 leading-snug max-w-[180px]">
+        {val}
+      </p>
     ),
   },
   {
@@ -191,7 +212,9 @@ const buildColumns = ({ onEdit, onDelete }) => [
     key: "answer",
     label: "Answer",
     render: (val) => (
-      <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed max-w-[200px]">{val}</p>
+      <p className="text-xs text-dark-500 line-clamp-2 leading-relaxed max-w-[200px]">
+        {val}
+      </p>
     ),
   },
   {
@@ -202,7 +225,9 @@ const buildColumns = ({ onEdit, onDelete }) => [
   {
     key: "dateCreated",
     label: "Date Created",
-    render: (val) => <span className="text-xs text-slate-500 whitespace-nowrap">{val}</span>,
+    render: (val) => (
+      <span className="text-xs text-dark-500 whitespace-nowrap">{val}</span>
+    ),
   },
   {
     key: "actions",
@@ -212,7 +237,7 @@ const buildColumns = ({ onEdit, onDelete }) => [
       <div className="flex items-center gap-1">
         <button
           onClick={() => onEdit(row)}
-          className="size-7 rounded-lg flex items-center justify-center text-slate-400
+          className="size-7 rounded-lg flex items-center justify-center text-dark-400
             hover:text-primary hover:bg-primary/5 transition-all duration-150"
           title="Edit"
         >
@@ -220,7 +245,7 @@ const buildColumns = ({ onEdit, onDelete }) => [
         </button>
         <button
           onClick={() => onDelete(row.id)}
-          className="size-7 rounded-lg flex items-center justify-center text-slate-400
+          className="size-7 rounded-lg flex items-center justify-center text-dark-400
             hover:text-red-500 hover:bg-red-50 transition-all duration-150"
           title="Delete"
         >
@@ -233,12 +258,12 @@ const buildColumns = ({ onEdit, onDelete }) => [
 
 // ── ChatbotManagement Page ────────────────────────────────────────────────────
 const ChatbotManagement = () => {
-  const [search, setSearch]           = useState("");
-  const [editRow, setEditRow]           = useState(null);
-  const [addOpen, setAddOpen]           = useState(false);
+  const [search, setSearch] = useState("");
+  const [editRow, setEditRow] = useState(null);
+  const [addOpen, setAddOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
-  const [category, setCategory]       = useState("All Categories");
-  const [page, setPage]               = useState(1);
+  const [category, setCategory] = useState("All Categories");
+  const [page, setPage] = useState(1);
   const [categoryOpen, setCategoryOpen] = useState(false);
 
   // TODO: replace with real API fetch + loading state
@@ -249,32 +274,43 @@ const ChatbotManagement = () => {
       row.question.toLowerCase().includes(q) ||
       row.keywords.some((k) => k.toLowerCase().includes(q)) ||
       row.answer.toLowerCase().includes(q);
-    const matchesCategory = category === "All Categories" || row.category === category;
+    const matchesCategory =
+      category === "All Categories" || row.category === category;
     return matchesSearch && matchesCategory;
   });
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
-  const rows = filtered.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
+  const rows = filtered.slice(
+    (page - 1) * ITEMS_PER_PAGE,
+    page * ITEMS_PER_PAGE,
+  );
 
-  const handleSearch   = (val) => { setSearch(val); setPage(1); };
-  const handleCategory = (cat) => { setCategory(cat); setCategoryOpen(false); setPage(1); };
-  const handleEdit     = (row) => setEditRow(row);
-  const handleDelete   = (id)  => setDeleteTarget(id);
+  const handleSearch = (val) => {
+    setSearch(val);
+    setPage(1);
+  };
+  const handleCategory = (cat) => {
+    setCategory(cat);
+    setCategoryOpen(false);
+    setPage(1);
+  };
+  const handleEdit = (row) => setEditRow(row);
+  const handleDelete = (id) => setDeleteTarget(id);
 
   const COLUMNS = buildColumns({ onEdit: handleEdit, onDelete: handleDelete });
 
   return (
     <div className="flex flex-col h-full bg-slate-50 overflow-y-auto">
       <div className="px-4 sm:px-6 lg:px-8 py-6 max-w-screen-xl mx-auto w-full space-y-5">
-
         {/* ── Header ── */}
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-bold text-dark-900 tracking-tight">
               Chatbot Management
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Manage trained keywords and automated responses for your AI assistant.
+            <p className="text-xs sm:text-sm text-dark-400 mt-1">
+              Manage trained keywords and automated responses for your AI
+              assistant.
             </p>
           </div>
           <button
@@ -290,14 +326,17 @@ const ChatbotManagement = () => {
         {/* ── Search + Filter ── */}
         <div className="flex items-center gap-3 flex-wrap">
           <div className="relative flex-1 min-w-[200px]">
-            <FiSearch size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <FiSearch
+              size={14}
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-dark-400 pointer-events-none"
+            />
             <input
               type="text"
               value={search}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder="Search keywords, questions or answers..."
               className="w-full pl-9 pr-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl
-                text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-primary/40
+                text-dark-700 placeholder:text-dark-400 focus:outline-none focus:border-primary/40
                 transition-colors duration-150"
             />
           </div>
@@ -306,20 +345,25 @@ const ChatbotManagement = () => {
             <button
               onClick={() => setCategoryOpen((v) => !v)}
               className="flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl
-                text-sm text-slate-600 font-medium hover:border-slate-300 transition-colors min-w-[160px] justify-between"
+                text-sm text-dark-600 font-medium hover:border-slate-300 transition-colors min-w-[160px] justify-between"
             >
               {category}
-              <FiChevronDown size={13} className={`text-slate-400 transition-transform ${categoryOpen ? "rotate-180" : ""}`} />
+              <FiChevronDown
+                size={13}
+                className={`text-dark-400 transition-transform ${categoryOpen ? "rotate-180" : ""}`}
+              />
             </button>
             {categoryOpen && (
-              <div className="absolute right-0 top-full mt-1.5 w-48 bg-white border border-slate-100
-                rounded-xl shadow-lg z-20 overflow-hidden py-1">
+              <div
+                className="absolute right-0 top-full mt-1.5 w-48 bg-white border border-slate-100
+                rounded-xl shadow-lg z-20 overflow-hidden py-1"
+              >
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat}
                     onClick={() => handleCategory(cat)}
                     className={`w-full text-left px-4 py-2 text-sm transition-colors
-                      ${category === cat ? "bg-primary/5 text-primary font-semibold" : "text-slate-600 hover:bg-slate-50"}`}
+                      ${category === cat ? "bg-primary/5 text-primary font-semibold" : "text-dark-600 hover:bg-slate-50"}`}
                   >
                     {cat}
                   </button>
@@ -337,13 +381,15 @@ const ChatbotManagement = () => {
             emptyMessage="No keywords found."
           />
         </div>
-
       </div>
 
       {/* ── Modals ── */}
       <AddEditAnswerModal
         isOpen={addOpen || !!editRow}
-        onClose={() => { setAddOpen(false); setEditRow(null); }}
+        onClose={() => {
+          setAddOpen(false);
+          setEditRow(null);
+        }}
         row={editRow}
         onSave={async (data) => {
           // TODO: POST /api/chatbot/keywords (add) or PUT /api/chatbot/keywords/:id (edit)
@@ -360,7 +406,6 @@ const ChatbotManagement = () => {
           setDeleteTarget(null);
         }}
       />
-
     </div>
   );
 };

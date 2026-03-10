@@ -1,5 +1,10 @@
 import React, { useState } from "react";
-import { DesktopNav, MobileTopBar, MobileDrawer, MobileBottomNav } from "./Navigation";
+import {
+  DesktopNav,
+  MobileTopBar,
+  MobileDrawer,
+  MobileBottomNav,
+} from "./Navigation";
 import Dashboard from "./Tab/Dashboard";
 import Feedback from "./Tab/Feedback";
 import ChatbotManagement from "./Tab/ChatbotManagement";
@@ -9,25 +14,36 @@ import Roles from "./Tab/Settings/Roles";
 import Notifications from "./Tab/Settings/Notification";
 // ── Placeholder pages ─────────────────────────────────────────────────────────
 const Placeholder = ({ title }) => (
-  <div className="flex flex-col h-full items-center justify-center gap-2 bg-slate-50 text-slate-400">
-    <div className="size-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-300">
-      <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+  <div className="flex flex-col h-full items-center justify-center gap-2 bg-slate-50 text-dark-400">
+    <div className="size-12 rounded-2xl bg-slate-100 flex items-center justify-center text-dark-300">
+      <svg
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        viewBox="0 0 24 24"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+        />
       </svg>
     </div>
-    <p className="text-sm font-semibold text-slate-500">{title}</p>
-    <p className="text-xs text-slate-400">Coming soon</p>
+    <p className="text-sm font-semibold text-dark-500">{title}</p>
+    <p className="text-xs text-dark-400">Coming soon</p>
   </div>
 );
 
 // ── Tab registry ──────────────────────────────────────────────────────────────
 const TABS = {
-  dashboard:         { component: Dashboard },
-  feedback:          { component: Feedback },
-  chatbot:           { component: ChatbotManagement },
-  announcements:     { component: Announcements },
-  "settings-users":      { component: Users },
-  "settings-roles":     { component: Roles },
+  dashboard: { component: Dashboard },
+  feedback: { component: Feedback },
+  chatbot: { component: ChatbotManagement },
+  announcements: { component: Announcements },
+  "settings-users": { component: Users },
+  "settings-roles": { component: Roles },
   "settings-notifications": { component: Notifications },
 };
 
@@ -47,7 +63,6 @@ const AdminContainer = () => {
   return (
     <div className="flex flex-col h-screen bg-slate-900 font-monrope-regular">
       <main className="flex-1 overflow-hidden border border-slate-200 shadow-xl flex flex-col md:flex-row bg-white min-h-0">
-
         {/* Desktop Sidebar */}
         <DesktopNav
           active={activeTab}
@@ -79,7 +94,6 @@ const AdminContainer = () => {
           {/* Mobile Bottom Nav */}
           <MobileBottomNav active={activeTab} onNavigate={setActiveTab} />
         </div>
-
       </main>
     </div>
   );

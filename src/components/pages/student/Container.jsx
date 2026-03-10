@@ -29,6 +29,8 @@ const Container = () => {
     setActiveTab(tab);
   };
 
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
   const { component: ActiveView } = TABS[activeTab] ?? TABS.conversations;
 
   return (

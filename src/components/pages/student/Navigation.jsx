@@ -6,6 +6,10 @@ const NAV_ITEMS = [
   { id: "announcements", label: "Announcements", icon: FiBell },
 ];
 
+const handleLogout = () => {
+  window.location.href = "/";
+};
+
 // ── Desktop Sidebar ───────────────────────────────────────────────────────────
 export const DesktopNav = ({ active, onNavigate, studentUser }) => (
   <aside className="hidden md:flex flex-col h-full w-[260px] lg:w-[300px] bg-white border-r border-slate-100 select-none shrink-0">
@@ -71,6 +75,7 @@ export const DesktopNav = ({ active, onNavigate, studentUser }) => (
         <button
           className="shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all duration-150"
           title="Sign out"
+          onClick={handleLogout}
         >
           <FiLogOut size={14} />
         </button>
@@ -162,7 +167,7 @@ export const MobileDrawer = ({ active, onNavigate, studentUser, onClose }) => (
             <p className="text-xs font-semibold text-slate-800 truncate">{studentUser.name}</p>
             <p className="text-[10px] text-slate-400 truncate mt-0.5">{studentUser.studentId}</p>
           </div>
-          <button className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all">
+          <button className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all" onClick={handleLogout}>
             <FiLogOut size={14} />
           </button>
         </div>

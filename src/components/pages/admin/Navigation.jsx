@@ -29,6 +29,10 @@ const NAV_ITEMS = [
   },
 ];
 
+const handleLogout = () => {
+  window.location.href = "/";
+};
+
 // ── Nav Item ──────────────────────────────────────────────────────────────────
 const NavItem = ({ item, active, onNavigate, openDropdown, setOpenDropdown }) => {
   const isActive = active === item.id || item.children?.some((c) => c.id === active);
@@ -145,6 +149,7 @@ export const DesktopNav = ({ active, onNavigate, adminUser }) => {
             <p className="text-[10px] text-slate-400 truncate leading-tight mt-0.5">{adminUser.role}</p>
           </div>
           <button
+            onClick={handleLogout}
             className="shrink-0 p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all duration-150"
             title="Sign out"
           >
@@ -230,7 +235,10 @@ export const MobileDrawer = ({ active, onNavigate, adminUser, onClose }) => {
               <p className="text-xs font-semibold text-slate-800 truncate">{adminUser.name}</p>
               <p className="text-[10px] text-slate-400 truncate mt-0.5">{adminUser.role}</p>
             </div>
-            <button className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all">
+            <button
+              onClick={handleLogout}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition-all"
+            >
               <FiLogOut size={13} />
             </button>
           </div>

@@ -5,7 +5,8 @@ import Feedback from "./Tab/Feedback";
 import ChatbotManagement from "./Tab/ChatbotManagement";
 import Announcements from "./Tab/Announcement";
 import Users from "./Tab/Settings/User";
-
+import Roles from "./Tab/Settings/Roles";
+import Notifications from "./Tab/Settings/Notification";
 // ── Placeholder pages ─────────────────────────────────────────────────────────
 const Placeholder = ({ title }) => (
   <div className="flex flex-col h-full items-center justify-center gap-2 bg-slate-50 text-slate-400">
@@ -26,8 +27,8 @@ const TABS = {
   chatbot:           { component: ChatbotManagement },
   announcements:     { component: Announcements },
   "settings-users":      { component: Users },
-  "settings-roles":     { component: () => <Placeholder title="Security Settings" /> },
-  "settings-notifications": { component: () => <Placeholder title="Integrations" /> },
+  "settings-roles":     { component: Roles },
+  "settings-notifications": { component: Notifications },
 };
 
 const ADMIN_USER = {

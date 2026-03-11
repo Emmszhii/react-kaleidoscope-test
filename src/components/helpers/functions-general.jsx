@@ -10,7 +10,7 @@ export const apiVersion = `/v1`;
 export const devApiUrl = `${urlPath}/rest`;
 export const devBaseImgUrl = `${urlPath}/img`;
 export const devBaseUrl = `${urlPath}`;
-export const devNavUrl = "/kaleidoscope";
+export const devNavUrl = "/portal";
 
 // dev key
 export const devKey =

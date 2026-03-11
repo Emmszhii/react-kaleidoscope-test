@@ -5,8 +5,8 @@ import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [tailwindcss(), react() ],
-  base: "/kaleidoscope", // local
+  plugins: [tailwindcss(), react()],
+  base: "/portal", // local
   build: {
     chunkSizeWarningLimit: 15000,
   },

@@ -7,7 +7,7 @@ import Container      from "@/components/pages/student/Container";
 
 export const routesAccess = [
   {
-    path: `/`,
+    path: `${devNavUrl}/`,
     element: <Login />,
   },
   {
@@ -27,7 +27,7 @@ export const routesAccess = [
     element: <AdminContainer />,
   },
   {
-    path: `/student`,
+    path: `${devNavUrl}/student`,
     element: <Container />,
   },
 ];

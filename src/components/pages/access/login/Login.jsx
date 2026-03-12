@@ -54,7 +54,7 @@ const Login = () => {
   };
 
   return (
-    <div className="flex min-h-screen font-display">
+    <div className="flex h-screen overflow-hidden font-display">
       {/* Left Branding Section */}
       <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-primary/10 items-center justify-center p-12">
         <div className="absolute inset-0 z-0 opacity-20">
@@ -89,36 +89,31 @@ const Login = () => {
       </div>
 
       {/* Right Login Form Section */}
-      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center p-6 sm:p-12 bg-white">
+      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center px-5 py-6 sm:px-12 sm:py-8 bg-white overflow-y-auto">
         <div className="w-full max-w-md">
           {/* Mobile Logo */}
-          <div className="lg:hidden flex items-center gap-2 mb-10">
-            <div className="size-12 bg-light text-white rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 p-2">
-              <img src="/logo.png" alt="" />
+          <div className="lg:hidden flex items-center gap-2 mb-6 sm:mb-8">
+            <div className="size-9 sm:size-12 bg-light text-white rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 p-1.5 sm:p-2 shrink-0">
+              <img src={`${devBaseImgUrl}/logo.png`} alt="" />
             </div>
-            <span className="text-xl font-bold">
+            <span className="text-base sm:text-xl font-bold leading-tight">
               Kaleidoscope Kids Learning Center
             </span>
           </div>
 
-          <div className="mb-10">
-            <h2 className="text-3xl font-black text-slate-900 mb-2">
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mb-1 sm:mb-2">
               Welcome back
             </h2>
-            <p className="text-slate-500">Log in to your account to continue</p>
+            <p className="text-sm sm:text-base text-slate-500">Log in to your account to continue</p>
           </div>
 
-          <form onSubmit={formik.handleSubmit} className="space-y-6" noValidate>
+          <form onSubmit={formik.handleSubmit} className="space-y-4 sm:space-y-5" noValidate>
             {/* Auth Error Banner */}
             {authError && (
-              <div className="flex items-center gap-2.5 px-4 py-3 bg-red-50 border border-red-200 rounded-xl">
+              <div className="flex items-center gap-2.5 px-4 py-2.5 bg-red-50 border border-red-200 rounded-xl">
                 <span className="text-red-500 shrink-0">
-                  <svg
-                    width="16"
-                    height="16"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
+                  <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
                     <path
                       fillRule="evenodd"
                       d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
@@ -133,7 +128,7 @@ const Login = () => {
             {/* Email Field */}
             <div>
               <label
-                className="block text-sm font-semibold text-slate-700 mb-2"
+                className="block text-sm font-semibold text-slate-700 mb-1.5"
                 htmlFor="email"
               >
                 Email Address
@@ -143,7 +138,7 @@ const Login = () => {
                   <FaEnvelope />
                 </span>
                 <input
-                  className={`w-full pl-10 pr-4 py-3.5 bg-light-gray border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-slate-900 placeholder:text-slate-400 ${
+                  className={`w-full pl-10 pr-4 py-3 sm:py-3.5 bg-light-gray border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-slate-900 placeholder:text-slate-400 text-sm sm:text-base ${
                     formik.touched.email && formik.errors.email
                       ? "border-red-400 focus:ring-red-200 focus:border-red-400"
                       : "border-slate-200"
@@ -161,15 +156,13 @@ const Login = () => {
                 />
               </div>
               {formik.touched.email && formik.errors.email && (
-                <p className="mt-1.5 text-xs text-red-500">
-                  {formik.errors.email}
-                </p>
+                <p className="mt-1 text-xs text-red-500">{formik.errors.email}</p>
               )}
             </div>
 
             {/* Password Field */}
             <div>
-              <div className="flex justify-between items-center mb-2">
+              <div className="flex justify-between items-center mb-1.5">
                 <label
                   className="block text-sm font-semibold text-slate-700"
                   htmlFor="password"
@@ -189,7 +182,7 @@ const Login = () => {
                   <FaLock />
                 </span>
                 <input
-                  className={`w-full pl-10 pr-12 py-3.5 bg-light-gray border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-slate-900 placeholder:text-slate-400 ${
+                  className={`w-full pl-10 pr-12 py-3 sm:py-3.5 bg-light-gray border rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-slate-900 placeholder:text-slate-400 text-sm sm:text-base ${
                     formik.touched.password && formik.errors.password
                       ? "border-red-400 focus:ring-red-200 focus:border-red-400"
                       : "border-slate-200"
@@ -210,23 +203,17 @@ const Login = () => {
                   type="button"
                   onClick={togglePasswordVisibility}
                 >
-                  {showPassword ? (
-                    <FaEyeSlash size={18} />
-                  ) : (
-                    <FaEye size={18} />
-                  )}
+                  {showPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
                 </button>
               </div>
               {formik.touched.password && formik.errors.password && (
-                <p className="mt-1.5 text-xs text-red-500">
-                  {formik.errors.password}
-                </p>
+                <p className="mt-1 text-xs text-red-500">{formik.errors.password}</p>
               )}
             </div>
 
             {/* Submit Button */}
             <button
-              className="w-full py-4 px-6 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full py-3.5 sm:py-4 px-6 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed text-sm sm:text-base"
               type="submit"
               disabled={formik.isSubmitting}
             >

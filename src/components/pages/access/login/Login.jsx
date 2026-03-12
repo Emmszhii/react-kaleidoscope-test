@@ -175,12 +175,13 @@ const Login = () => {
                 >
                   Password
                 </label>
-                <a
+                <button
+                  type="button"
+                  onClick={() => navigate("/forgot-password")}
                   className="text-sm font-bold text-primary hover:underline"
-                  href="#"
                 >
                   Forgot password?
-                </a>
+                </button>
               </div>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">

@@ -1,9 +1,8 @@
-import { devNavUrl } from "@/components/helpers/functions-general";
-import Navigation from "@/components/pages/admin/Navigation";
+import AdminContainer from "@/components/pages/admin/AdminContainer";
 
 export const routesAdmin = [
   {
-    path: `${devNavUrl}/`,
-    element: <Navigation />,
+    path: `/portal/admin`,
+    element: <AdminContainer />,
   },
 ];

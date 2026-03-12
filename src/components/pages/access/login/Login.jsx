@@ -1,3 +1,4 @@
+import { devBaseImgUrl, devBaseUrl } from "@/components/helpers/functions-general";
 import React, { useState } from "react";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -38,9 +39,9 @@ const Login = () => {
         values.password === "admin123";
 
       if (isStudent) {
-        navigate("/student");
+        navigate("/portal/student");
       } else if (isAdmin) {
-        navigate("/admin");
+        navigate("/portal/admin");
       } else {
         setAuthError("Invalid email or password. Please try again.");
         setSubmitting(false);
@@ -63,7 +64,7 @@ const Login = () => {
         <div className="relative z-10 max-w-lg text-center lg:text-left">
           <div className="flex items-center gap-3 mb-8 justify-center lg:justify-start">
             <div className="size-12 bg-light text-white rounded-xl flex items-center justify-center shadow-lg shadow-primary/20 p-2">
-              <img src="/logo.png" alt="" />
+              <img src={`${devBaseImgUrl}/logo.png`} alt="logo" />
             </div>
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">
               Kaleidoscope Kids Learning Center
@@ -177,7 +178,7 @@ const Login = () => {
                 </label>
                 <button
                   type="button"
-                  onClick={() => navigate("/forgot-password")}
+                  onClick={() => navigate(`/portal/forgot-password`)}
                   className="text-sm font-bold text-primary hover:underline"
                 >
                   Forgot password?

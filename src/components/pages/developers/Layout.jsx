@@ -5,7 +5,7 @@ import {
   MobileBottomNav,
   MobileDrawer,
   MobileTopBar,
-} from "../admin/Navigation";
+} from "./Navigations";
 
 const ADMIN_USER = {
   name: "Alex Rivera",

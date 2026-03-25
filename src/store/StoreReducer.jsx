@@ -132,18 +132,6 @@ export const StoreReducer = (state, action) => {
         isReportsOpen: action.payload,
       };
 
-    case "IS_DONATE_NOW_OPEN":
-      return {
-        ...state,
-        isDonateNowOpen: action.payload,
-      };
-
-    case "IS_STRIPE_ERROR":
-      return {
-        ...state,
-        isStripeError: action.payload,
-      };
-
     case "SCROLL_POSITION":
       return {
         ...state,

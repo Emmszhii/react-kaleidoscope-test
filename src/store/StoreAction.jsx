@@ -124,20 +124,6 @@ export const setIsReportsOpen = (val) => {
   };
 };
 
-export const setIsDonateNowOpen = (val) => {
-  return {
-    type: "IS_DONATE_NOW_OPEN",
-    payload: val,
-  };
-};
-
-export const setIsStripeError = (val) => {
-  return {
-    type: "IS_STRIPE_ERROR",
-    payload: val,
-  };
-};
-
 export const setCreatePassSuccess = (val) => {
   return {
     type: "IS_CREATE_PASS_SUCCCESS",

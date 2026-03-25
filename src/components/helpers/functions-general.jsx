@@ -2,23 +2,19 @@ import { StoreContext } from "@/store/StoreContext";
 import React from "react";
 import { Link } from "react-router-dom";
 
-// LOCALHOST
-// export const devNavUrl = "/portal";
-// export const urlPath = `http://localhost/react-vite/react-kaleidoscope/${devNavUrl}`;
-// export const apiVersion = `/v1`;
-
-// PRODUCTION
-export const devNavUrl = "/portal";
-export const urlPath = `https://demo.groupoptix.com/${devNavUrl}`;
-export const apiVersion = `/v1`;
+export const devNavUrl = import.meta.env.VITE_APP_DEV_NAV_URL;
+export const urlPath = import.meta.env.VITE_APP_DEV_URL_PATH;
+export const apiVersion = import.meta.env.VITE_APP_DEV_API_VERSION;
 
 export const devApiUrl = `${urlPath}/rest`;
-export const devBaseImgUrl = `${urlPath}/img`;
+export const devBaseImgUrl = `${urlPath}/public/img`;
 export const devBaseUrl = `${urlPath}`;
+export const developerRole = "developer";
+export const adminRole = "admin";
+export const studentRole = "student";
 
 // dev key
-export const devKey =
-  "$2a$12$5obsBD1n0We9BIAM01RJy.4F0t4W2KmMPJppAur2eY1tmpG4y87vO";
+export const devKey = import.meta.env.VITE_APP_DEV_API_KEY;
 
 // console log values
 export const consoleLog = (values, param2 = null) => {

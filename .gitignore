@@ -19,6 +19,10 @@ rest/v1/notification/html
 rest/v1/google-api
 apikey.php
 
+# KEY
+.env
+.env.production
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

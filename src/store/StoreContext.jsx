@@ -20,14 +20,28 @@ const initVal = {
   isResetPass: false,
   isSettingsOpen: false,
   isReportsOpen: false,
-  isDonateNowOpen: false,
   isScrollToTop: false,
-  isStripeError: null,
-  donorViewTab: "profile",
-  childrenViewTab: "profile",
   isNavFullShow: isMobileOrTablet ? true : false,
   scrollPosition: 0,
-  credentials: {},
+  credentials: {
+    data: {
+      nickName: "RL",
+      role: "developer",
+      role_aid: 2,
+      role_code: "r_is_developer",
+      role_created: "2025-09-11 08:47:24",
+      role_datetime: "2025-09-11 08:51:43",
+      role_description: "Developer role",
+      role_is_active: 1,
+      role_name: "Developer",
+      user_key: "$2y$10$utY7Ubxbb2f2i6Nj.0QUR.Ou/uiFF4AAD7RjYHCEmdJoqJCuMJo/6",
+      user_other_aid: 5,
+      user_other_is_active: 1,
+      user_other_email: "emmanuelmanalo707@gmail.com",
+      user_other_fname: "Emmanuel",
+      user_other_lname: "Manalo",
+    },
+  },
 };
 
 const StoreContext = React.createContext();

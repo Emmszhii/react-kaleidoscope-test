@@ -18,10 +18,6 @@ import * as Yup from "yup";
 
 const ModalAddRoles = ({ itemEdit }) => {
   const { store, dispatch } = React.useContext(StoreContext);
-  const isEdit = false;
-  const [form, setForm] = React.useState({ name: "", description: "" });
-  const [loading, setLoading] = React.useState(false);
-  const isOpen = store.isAdd;
 
   const queryClient = useQueryClient();
   const mutation = useMutation({
@@ -68,15 +64,15 @@ const ModalAddRoles = ({ itemEdit }) => {
 
   return (
     <>
-      <Modal isOpen={isOpen} onClose={handleClose} size="md" hideHeader>
+      <Modal isOpen={store.isAdd} onClose={handleClose} size="md" hideHeader>
         {/* Header */}
         <div className="flex items-start justify-between px-6 pt-5 pb-4 border-b border-slate-100">
           <div>
             <h2 className="text-sm font-bold text-dark-800">
-              {isEdit ? "Edit Role" : "Add New Role"}
+              {itemEdit ? "Edit Role" : "Add New Role"}
             </h2>
             <p className="text-xs text-dark-400 mt-0.5">
-              {isEdit
+              {itemEdit
                 ? "Update this role's name and description."
                 : "Define a new administrative role for the platform."}
             </p>
@@ -91,34 +87,6 @@ const ModalAddRoles = ({ itemEdit }) => {
 
         {/* Form */}
         <div className="px-6 py-5 space-y-4">
-          {/* <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-dark-600">
-              Role Name
-            </label>
-            <input
-              type="text"
-              value={form.name}
-              onChange={(e) => set("name", e.target.value)}
-              placeholder="e.g. Product Moderator"
-              className="w-full px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-xl
-                text-dark-700 placeholder:text-dark-400 focus:outline-none focus:border-primary/40 transition-colors"
-            />
-          </div>
-
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-semibold text-dark-600">
-              Description
-            </label>
-            <textarea
-              value={form.description}
-              onChange={(e) => set("description", e.target.value)}
-              placeholder="Provide a brief summary of the role's responsibilities."
-              rows={4}
-              className="w-full resize-none px-3 py-2.5 text-sm bg-white border border-slate-200 rounded-xl
-                text-dark-700 placeholder:text-dark-400 focus:outline-none focus:border-primary/40
-                transition-colors leading-relaxed"
-            />
-          </div> */}
           <Formik
             enableReinitialize
             initialValues={initVal}
@@ -181,26 +149,6 @@ const ModalAddRoles = ({ itemEdit }) => {
             }}
           </Formik>
         </div>
-
-        {/* Footer */}
-        {/* <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-100 rounded-b-2xl">
-          <button
-            onClick={handleClose}
-            className="px-4 py-2 text-sm font-medium text-dark-500 hover:text-dark-700 hover:bg-slate-100 rounded-xl transition-all duration-150"
-          >
-            Cancel
-          </button>
-          <button
-            disabled={!isValid || loading}
-            className="flex items-center gap-2 px-5 py-2 bg-primary text-white text-sm font-semibold
-              rounded-xl hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm"
-          >
-            {loading && (
-              <span className="size-3.5 rounded-full border-2 border-white/40 border-t-white animate-spin" />
-            )}
-            {isEdit ? "Save Changes" : "Add Role"}
-          </button>
-        </div> */}
       </Modal>
     </>
   );

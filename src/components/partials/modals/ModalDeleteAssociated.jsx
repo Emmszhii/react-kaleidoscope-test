@@ -85,7 +85,7 @@ const ModalDeleteAssociated = ({
   return (
     <>
       <div className="bg-dark/50 overflow-y-auto overflow-x-hidden fixed top-0 right-0 bottom-0 left-0 z-99 flex justify-center items-center w-full md:inset-0 max-h-full animate-fadeIn">
-        <div className="p-1 w-[350px] animate-slideUp">
+        <div className="p-1 w-87.5 animate-slideUp">
           <div className="bg-white p-6 pt-10 text-center rounded-lg min-h-56">
             {result?.count > 0 ? (
               <IoIosWarning className="mb-4 mx-auto h-11 w-11 text-orange-500" />

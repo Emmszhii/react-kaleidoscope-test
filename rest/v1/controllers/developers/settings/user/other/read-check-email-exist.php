@@ -5,7 +5,7 @@ require '../../../../../core/header.php';
 require '../../../../../core/functions.php';
 require 'functions.php';
 // use needed classes
-require '../../../../../models/developer/settings/user/other/OtherUser.php';
+require '../../../../../models/developers/settings/user/other/OtherUser.php';
 // check database connection
 $conn = null;
 $conn = checkDbConnection();

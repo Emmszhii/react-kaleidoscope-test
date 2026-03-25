@@ -7,7 +7,7 @@ require '../../../../../core/functions.php';
 // use notification template
 require '../../../../../notifications/reset-password.php';
 // use needed classes
-require '../../../../../models/developer/settings/user/other/OtherUser.php';
+require '../../../../../models/developers/settings/user/other/OtherUser.php';
 // check database connection
 $conn = null;
 $conn = checkDbConnection();

@@ -31,13 +31,13 @@ const ModalRemovedFile = ({
           ...item,
           name: item.name,
           id: item?.id || "",
-        })
+        }),
       );
       itemProps.setFieldValue(propsFieldValue, jsonString);
     }
     itemProps.setFieldValue(
       deleteFieldValue !== "" ? deleteFieldValue : "pendingDeleteFile",
-      previousDelete
+      previousDelete,
     );
     setNewFile(newData);
     setOtherSet(newData);
@@ -56,7 +56,7 @@ const ModalRemovedFile = ({
       <div
         className={`modal fixed top-0 right-0 bottom-0 left-0 flex items-center justify-center bg-dark z-[60] animate-fadeIn ${show}`}
       >
-        <div className="p-1 w-[350px] animate-slideUp">
+        <div className="p-1 w-87.5 animate-slideUp">
           <div className="bg-white p-6 pt-10 text-center rounded-lg">
             <FaQuestion className="my-2 mx-auto animate-bounce h-11 w-11 text-red-700" />
             <p className="text-sm">{msg}</p>

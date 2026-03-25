@@ -303,7 +303,7 @@ export const MobileDrawer = ({
   userCredentials,
   onClose,
 }) => {
-  const [openDropdown, setOpenDropdown] = useState(null);
+  const [openDropdown, setOpenDropdown] = React.useState(null);
 
   return (
     <>

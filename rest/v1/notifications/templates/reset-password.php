@@ -39,7 +39,7 @@ function getHtmlResetPassword(
   <div style="width: 100%; max-width: 450px; margin: 10px auto">
     <div style="padding: 10px 10px 0px">
       <div style="text-align: center">
-        <img src="' . $IMAGES_URL . '/world_focus_logo.png" alt="wfs" />
+        <img src="' . $IMAGES_URL . '/logo.png" alt="Kaleidoscope" />
       </div>
     </div>
     <div style="padding: 0 10px 0px">
@@ -55,7 +55,7 @@ function getHtmlResetPassword(
       >
         <div
           style="
-            background-color: #41ab8c;
+            background-color: #019FAB;
             padding: 20px; 
             border-radius: 5px 5px 12px 12px;
             text-align: center;
@@ -85,7 +85,7 @@ function getHtmlResetPassword(
               href="' . $ROOT_DOMAIN . '' . $password_link . '?key=' . $key . '"
               style="
                 padding: 7px 40px;
-                background-color: #41ab8c;
+                background-color: #019FAB;
                 color: #fff;
                 display: inline-block;
                 text-decoration: none;
@@ -130,9 +130,7 @@ function getHtmlResetPassword(
     >
       <p style="font-size: 10px; line-height: 1.4; opacity: 0.5">
         &copy; ' . date("Y") . ' All Rights Reserved <br />
-        World Focus
-        <br />
-        1399 Buffalo Place Winnipeg, Manitoba Canada, R3T 1L6
+        Kaleidoscope
       </p>
     </div>
   </div>

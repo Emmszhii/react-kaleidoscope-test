@@ -6,7 +6,7 @@ require '../../../../../core/Encryption.php';
 // use needed functions
 require '../../../../../core/functions.php';
 // use needed classes
-require '../../../../../models/developer/settings/user/system/UserSystem.php';
+require '../../../../../models/developers/settings/user/system/UserSystem.php';
 
 // get payload
 $body = file_get_contents("php://input");

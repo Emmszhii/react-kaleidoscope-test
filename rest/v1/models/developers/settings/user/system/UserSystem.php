@@ -79,18 +79,32 @@ class UserSystem
             $sql .= "user.user_system_is_active, ";
             $sql .= "user.user_system_email, ";
             $sql .= "user.user_system_role_id, ";
-            $sql .= "CONCAT(user.user_system_lname, ', ', user.user_system_fname) as user_fullname, ";
+            $sql .= "CONCAT(user.user_system_lname,', ',user.user_system_fname) as user_fullname, ";
             $sql .= "role.*, ";
             $sql .= "user.user_system_aid ";
             $sql .= "from {$this->tblUserSystem} as user, ";
             $sql .= "{$this->tblRole} as role ";
             $sql .= "where user.user_system_role_id = role.role_aid ";
             $sql .= "and role.role_code = 'r_is_developer' ";
+            $sql .= $this->user_system_is_active != "" ? "and user_system_is_active = :user_system_is_active " : " ";
+            $sql .= $this->user_system_search ? "and ( " : " ";
+            $sql .= $this->user_system_search ? "user.user_system_fname like :user_system_fname " : " ";
+            $sql .= $this->user_system_search ? "or user.user_system_lname like :user_system_lname " : " ";
+            $sql .= $this->user_system_search ? "or user.user_system_email like :user_system_email " : " ";
+            $sql .= $this->user_system_search ? " ) " : " ";
             $sql .= "order by user.user_system_is_active desc, ";
             $sql .= "user.user_system_lname, ";
             $sql .= "user.user_system_fname, ";
             $sql .= "user.user_system_email ";
-            $query = $this->connection->query($sql);
+            $query = $this->connection->prepare($sql);
+            $query->execute([
+                ...$this->user_system_is_active != "" ? ["user_system_is_active" => $this->user_system_is_active] : [],
+                ...$this->user_system_search ? [
+                    "user_system_fname" => "%{$this->user_system_search}%",
+                    "user_system_lname" => "%{$this->user_system_search}%",
+                    "user_system_email" => "%{$this->user_system_search}%",
+                ] : [],
+            ]);
         } catch (PDOException $ex) {
             $query = false;
         }
@@ -113,6 +127,12 @@ class UserSystem
             $sql .= "{$this->tblRole} as role ";
             $sql .= "where user.user_system_role_id = role.role_aid ";
             $sql .= "and role.role_code = 'r_is_developer' ";
+            $sql .= $this->user_system_is_active != "" ? "and user_system_is_active = :user_system_is_active " : " ";
+            $sql .= $this->user_system_search ? "and ( " : " ";
+            $sql .= $this->user_system_search ? "user.user_system_fname like :user_system_fname " : " ";
+            $sql .= $this->user_system_search ? "or user.user_system_lname like :user_system_lname " : " ";
+            $sql .= $this->user_system_search ? "or user.user_system_email like :user_system_email " : " ";
+            $sql .= $this->user_system_search ? " ) " : " ";
             $sql .= "order by user.user_system_is_active desc, ";
             $sql .= "user.user_system_lname, ";
             $sql .= "user.user_system_fname, ";
@@ -123,6 +143,12 @@ class UserSystem
             $query->execute([
                 "start" => $this->user_system_start - 1,
                 "total" => $this->user_system_total,
+                ...$this->user_system_is_active != "" ? ["user_system_is_active" => $this->user_system_is_active] : [],
+                ...$this->user_system_search ? [
+                    "user_system_fname" => "%{$this->user_system_search}%",
+                    "user_system_lname" => "%{$this->user_system_search}%",
+                    "user_system_email" => "%{$this->user_system_search}%",
+                ] : [],
             ]);
         } catch (PDOException $ex) {
             $query = false;

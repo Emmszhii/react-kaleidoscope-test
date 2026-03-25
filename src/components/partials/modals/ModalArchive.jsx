@@ -58,7 +58,7 @@ const ModalArchive = ({ mysqlApiArchive, msg, successMsg, item, queryKey }) => {
   return (
     <>
       <div className="bg-dark/50 overflow-y-auto overflow-x-hidden fixed top-0 right-0 bottom-0 left-0 z-99 flex justify-center items-center w-full md:inset-0 max-h-full animate-fadeIn">
-        <div className="p-1 w-[350px] animate-slideUp">
+        <div className="p-1 w-87.5 animate-slideUp">
           <div className="bg-white p-6 pt-10 text-center rounded-lg">
             <FaQuestion className="my-2 mx-auto animate-bounce h-11 w-11 text-red-700" />
             <p className="text-sm">{msg}</p>

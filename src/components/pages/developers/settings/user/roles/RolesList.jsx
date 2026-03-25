@@ -38,8 +38,6 @@ const RolesList = ({ setItemEdit, itemEdit }) => {
     "roles", // key
   );
 
-  const filterInactive = roles?.data.filter((item) => item.role_is_active == 0);
-
   const handleAdd = () => {
     setItemEdit(null);
     dispatch(setIsAdd(true));
@@ -93,9 +91,9 @@ const RolesList = ({ setItemEdit, itemEdit }) => {
       <div className="bg-white border border-slate-100 rounded-2xl overflow-hidden relative">
         {isFetching && !isLoading && <FetchingSpinner />}
         {/* Column headers */}
-        <div className="grid grid-cols-[1fr_auto] px-4 py-3 border-b border-slate-100 bg-slate-50/60">
-          <div className="flex gap-8">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-dark-400">
+        <div className="grid grid-cols-[1fr_auto] py-3 border-b border-slate-100 bg-slate-50/60">
+          <div className="flex gap-10">
+            <span className="text-[10px] pl-10 font-bold uppercase tracking-widest text-dark-400">
               Status
             </span>
             <span className="text-[10px] font-bold uppercase tracking-widest text-dark-400">
@@ -125,9 +123,14 @@ const RolesList = ({ setItemEdit, itemEdit }) => {
                 <div className="flex items-start justify-between gap-4 px-4 py-4 border-b border-slate-50 last:border-0 hover:bg-slate-50/60 transition-colors duration-100 group">
                   <div className="flex items-start gap-3 min-w-0">
                     {/* Icon */}
-                    <StatusBadge
-                      status={item.role_is_active == 1 ? "Active" : "Inactive"}
-                    />{" "}
+                    <div className="min-w-24">
+                      <span className="pr-2">{counter++}. </span>
+                      <StatusBadge
+                        status={
+                          item.role_is_active == 1 ? "Active" : "Inactive"
+                        }
+                      />
+                    </div>
                     {/* Text */}
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-dark-800 leading-tight">

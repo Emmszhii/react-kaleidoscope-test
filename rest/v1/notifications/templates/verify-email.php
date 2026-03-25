@@ -44,8 +44,8 @@ function getHtmlVerifyEmail(
     <div style="padding: 10px 10px 0px">
     <div style="text-align: left">
      <img
-          src="' . $IMAGES_URL . '/world_focus_logo.png"
-          alt=""
+          src="' . $IMAGES_URL . '/logo.png"
+          alt="Kaleidoscope"
         />
   </div>
     </div>
@@ -83,7 +83,7 @@ function getHtmlVerifyEmail(
           href="' . $ROOT_DOMAIN . '' . $link . '?key=' . $key . '"
           style="
             padding: 0 25px;
-            background-color: #41ab8c;
+            background-color: #019FAB;
             color: #fff;
             display: inline-block;
             text-decoration: none;
@@ -124,9 +124,7 @@ function getHtmlVerifyEmail(
       >
         <p style="font-size: 10px; line-height: 1.4; opacity: 0.5">
           &copy; ' . date("Y") . ' All Rights Reserved <br />
-          World Focus
-          <br />
-          1399 Buffalo Place Winnipeg, Manitoba Canada, R3T 1L6
+          Kaleidoscope
         </p>
       </div>
     </div>

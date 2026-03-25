@@ -7,7 +7,7 @@ require '../../../../../core/functions.php';
 // use notification template
 require '../../../../../notifications/reset-password.php';
 // use needed classes
-require '../../../../../models/developer/settings/user/system/UserSystem.php';
+require '../../../../../models/developers/settings/user/system/UserSystem.php';
 // check database connection
 $conn = null;
 $conn = checkDbConnection();
@@ -29,9 +29,7 @@ if (isset($_SERVER['HTTP_AUTHORIZATION'])) {
     $password_link = "/developer/create-password";
 
     $query = $user_system->readLogin();
-    if ($query->rowCount() == 0) {
-        returnError("Invalid email. Please use a registered one.");
-    }
+    if ($query->rowCount() == 0) returnError("Invalid email. Please use a registered one.");
     $mail = sendEmail(
         $password_link,
         $user_system->user_system_email,

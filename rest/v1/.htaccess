@@ -20,6 +20,7 @@ RewriteRule ^account/other/update-password$ controllers/developers/account/other
 RewriteRule ^roles$ controllers/developers/settings/user/role/role.php [L]
 RewriteRule ^roles/([0-9]+)$ controllers/developers/settings/user/role/role.php?roleid=$1 [L]
 RewriteRule ^roles/active/([0-9]+)$ controllers/developers/settings/user/role/active.php?roleid=$1 [L]
+RewriteRule ^roles/is-associated/([0-9]+)$ controllers/developers/settings/user/role/is-associated.php?roleid=$1 [L]
  
 ### SYSTEM USER ###
 RewriteRule ^user-system$ controllers/developers/settings/user/system/system.php [L]

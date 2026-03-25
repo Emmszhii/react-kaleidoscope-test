@@ -188,7 +188,7 @@ const DonutChart = ({ percentage = 88 }) => {
 const Dashboard = () => {
   return (
     <div className="flex flex-col h-full bg-slate-50 overflow-y-auto">
-      <div className="px-4 sm:px-6 lg:px-8 py-6 space-y-6 max-w-screen-xl mx-auto w-full">
+      <div className="px-4 sm:px-6 lg:px-8 py-6 space-y-6 max-w-7xl mx-auto w-full">
         {/* ── Stat Cards ── */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {STATS.map((stat) => (

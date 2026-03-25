@@ -4,7 +4,7 @@ require '../../../../../core/header.php';
 // use needed functions
 require '../../../../../core/functions.php';
 // use needed classes
-require '../../../../../models/developer/settings/user/role/Role.php';
+require '../../../../../models/developers/settings/user/role/Role.php';
 // check database connection
 $conn = null;
 $conn = checkDbConnection();

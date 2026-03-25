@@ -10,9 +10,7 @@ const Announcement = () => {
   return (
     <>
       <Layout menu="announcement">
-        <div className="flex flex-col h-full bg-slate-50 overflow-y-auto">
-          <AnnouncementList setItemEdit={setItemEdit} itemEdit={itemEdit} />
-        </div>
+        <AnnouncementList setItemEdit={setItemEdit} itemEdit={itemEdit} />
       </Layout>
     </>
   );

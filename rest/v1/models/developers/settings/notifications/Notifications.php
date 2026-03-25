@@ -24,7 +24,7 @@ class Notifications
     public function __construct($db)
     {
         $this->connection = $db;
-        $this->tblNotification = "wfsv1_notification";
+        $this->tblNotification = "kalv1_notification";
     }
 
     public function create()

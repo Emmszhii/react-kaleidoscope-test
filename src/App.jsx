@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import PageNotFound from "./components/partials/PageNotFound";
 import "./index.css";
 import { routesAccess } from "./routes/RoutesAccess";
 import { routesAdmin } from "./routes/RoutesAdmin";
@@ -15,7 +16,7 @@ function App() {
         <StoreProvider>
           <Router>
             <Routes>
-              {/* <Route path={`*`} element={<PageNotFound />} /> */}
+              <Route path={`*`} element={<PageNotFound />} />
 
               {/* ACCESS USER ROUTE */}
               {routesAccess.map(({ ...routeProps }, key) => {

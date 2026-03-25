@@ -11,17 +11,17 @@ import ServerError from "@/components/partials/ServerError";
 import ButtonSpinner from "@/components/partials/spinners/ButtonSpinner";
 import TableLoading from "@/components/partials/spinners/TableLoading";
 import {
-    setError,
-    setIsAdd,
-    setIsDelete,
-    setMessage,
-    setSuccess,
+  setError,
+  setIsAdd,
+  setIsDelete,
+  setMessage,
+  setSuccess,
 } from "@/store/StoreAction";
 import { StoreContext } from "@/store/StoreContext";
 import {
-    useInfiniteQuery,
-    useMutation,
-    useQueryClient,
+  useInfiniteQuery,
+  useMutation,
+  useQueryClient,
 } from "@tanstack/react-query";
 import { Form, Formik } from "formik";
 import React from "react";

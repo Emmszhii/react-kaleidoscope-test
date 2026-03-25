@@ -6,11 +6,6 @@ class Database
 
     public static function connectDb()
     {
-        // // SAMPLE
-        // $host = DB_HOST;
-        // $dbname = "dbebtpqmtfksdq";
-        // $username = "frontli5_fbs";
-        // $password = "6o~q%}%U^&67"; 
         $host = getenv("DB_HOST");
         $dbname = getenv("DB_NAME");
         $username = getenv("DB_USERNAME");

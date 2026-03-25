@@ -27,8 +27,8 @@ class UserSystem
     public function __construct($db)
     {
         $this->connection = $db;
-        $this->tblUserSystem = "wfsv1_user_system";
-        $this->tblRole = "wfsv1_roles";
+        $this->tblUserSystem = "kalv1_user_system";
+        $this->tblRole = "kalv1_roles";
     }
 
     // create

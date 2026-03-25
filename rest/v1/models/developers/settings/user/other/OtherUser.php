@@ -38,9 +38,9 @@ class OtherUser
     public function __construct($db)
     {
         $this->connection = $db;
-        $this->tblUserOther = "wfsv1_user_other";
-        $this->tblRole = "wfsv1_roles";
-        $this->tblDonor = "wfsv1_donor";
+        $this->tblUserOther = "kalv1_user_other";
+        $this->tblRole = "kalv1_roles";
+        $this->tblDonor = "kalv1_donor";
     }
 
     // read login

@@ -18,9 +18,9 @@ class Role
     public function __construct($db)
     {
         $this->connection = $db;
-        $this->tblRole = "wfsv1_roles";
-        $this->tblUserSystem = "wfsv1_user_system";
-        $this->tblUserOther = "wfsv1_user_other";
+        $this->tblRole = "kalv1_roles";
+        $this->tblUserSystem = "kalv1_user_system";
+        $this->tblUserOther = "kalv1_user_other";
     }
 
     // create
@@ -150,71 +150,7 @@ class Role
         return $query;
     }
 
-    // add column to database table
-    public function addColumn($column_name)
-    {
-        try {
-            $sql = "alter table {$this->tblRole} ";
-            $sql .= "add column role_is_{$column_name} boolean ";
-            $sql .= "NOT NULL ";
-            $query = $this->connection->query($sql);
-        } catch (PDOException $ex) {
-            $query = false;
-        }
-
-        return $query;
-    }
-
-    // update
-    public function updateColumnValue($column_name)
-    {
-        try {
-            $sql = "update {$this->tblRole} set ";
-            $sql .= "role_is_{$column_name} = :role_column_name, ";
-            $sql .= "role_datetime = :role_datetime ";
-            $sql .= "where role_name = :role_name ";
-            $query = $this->connection->prepare($sql);
-            $query->execute([
-                "role_column_name" => $this->role_is_active,
-                "role_datetime" => $this->role_datetime,
-                "role_name" => $this->role_name,
-            ]);
-        } catch (PDOException $ex) {
-            $query = false;
-        }
-        return $query;
-    }
-
-    // update column name to database table
-    public function updateColumnName($column_name, $column_name_old)
-    {
-        try {
-            $sql = "alter table {$this->tblRole} change ";
-            $sql .= "role_is_{$column_name_old} ";
-            $sql .= "role_is_{$column_name} boolean ";
-            $query = $this->connection->query($sql);
-        } catch (PDOException $ex) {
-            $query = false;
-        }
-        return $query;
-    }
-
-    // drop column name to database table
-    public function dropColumnName($column_name)
-    {
-        try {
-            $sql = "alter table {$this->tblRole} ";
-            $sql .= "drop role_is_{$column_name} ";
-
-            $query = $this->connection->query($sql);
-        } catch (PDOException $ex) {
-            $query = false;
-        }
-        return $query;
-    }
-
     // validator
-
     // name
     public function checkName()
     {

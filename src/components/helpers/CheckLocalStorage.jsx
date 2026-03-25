@@ -1,10 +1,10 @@
 export const checkLocalStorage = () => {
-  let wfstoken = null;
+  let kalv1token = null;
   try {
-    wfstoken = JSON.parse(localStorage.getItem("wfstoken"));
+    kalv1token = JSON.parse(localStorage.getItem("kalv1token"));
   } catch (error) {
-    wfstoken = null;
+    kalv1token = null;
   }
 
-  return wfstoken;
+  return kalv1token;
 };

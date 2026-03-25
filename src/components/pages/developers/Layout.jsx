@@ -1,3 +1,5 @@
+import ModalSuccess from "@/components/partials/modals/ModalSuccess";
+import { setIsSearch } from "@/store/StoreAction";
 import { StoreContext } from "@/store/StoreContext";
 import React from "react";
 import {
@@ -9,10 +11,12 @@ import {
 
 const Layout = ({ menu = "", children }) => {
   const { store, dispatch } = React.useContext(StoreContext);
-  const userCredentials = store.credentials.data;
   const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const userCredentials = store.credentials.data;
 
-  const handleNavigate = () => {};
+  const handleNavigate = () => {
+    dispatch(setIsSearch(false));
+  };
 
   return (
     <>
@@ -37,11 +41,19 @@ const Layout = ({ menu = "", children }) => {
           )}
 
           <div className="flex-1 min-w-0 min-h-0 overflow-hidden flex flex-col">
-            <div className="flex-1 min-h-0 overflow-hidden">{children}</div>
+            <div className="flex-1 min-h-0 overflow-hidden">
+              <div className="flex flex-col h-full bg-slate-50 overflow-y-auto">
+                <div className="px-4 sm:px-6 lg:px-8 py-6 space-y-6 max-w-7xl mx-auto w-full">
+                  {children}
+                </div>
+              </div>
+            </div>
             <MobileBottomNav active={menu} onNavigate={handleNavigate} />
           </div>
         </main>
       </div>
+
+      {store.success && <ModalSuccess />}
     </>
   );
 };

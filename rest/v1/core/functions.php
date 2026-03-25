@@ -2,20 +2,19 @@
 
 use \Firebase\JWT\JWT;
 
-require "Database.php";
-require "Response.php";
+require_once "env.php";
+require_once "Database.php";
+require_once "Response.php";
 
 function checkApiKey()
 {
     // validate apikey
     http_response_code(200);
-    $apiKey = require __DIR__ . '/../../../apikey.php';
-    // $apiKey = require $_SERVER["DOCUMENT_ROOT"] . '/../../apikey.php';
+    $apiKey = DEV_API_KEY_PATH;
     $auth_array = explode(" ", $_SERVER['HTTP_AUTHORIZATION']);
     $un_pw = explode(":", base64_decode($auth_array[1]));
     $un = $un_pw[0];
-
-    if ($un !== $apiKey["wfsv1_key"]) {
+    if ($un !== $apiKey["kalv1_key"]) {
         $response = new Response();
         $error = [];
         $response->setSuccess(false);
@@ -28,15 +27,6 @@ function checkApiKey()
         $response->send();
         exit;
     }
-}
-
-// for multiple upload
-function removedFileByFileName($name)
-{
-    // removed in public image folder
-    $nameStrToLower = strtolower($name);
-    unlink(__DIR__ . "/../../../public/img/{$nameStrToLower}"); // LOCALHOST
-    // unlink(__DIR__ . "/../../../img/{$nameStrToLower}"); // FOR PRODUCTION
 }
 
 function checkDbConnection()
@@ -187,77 +177,6 @@ function checkLogin($object)
 
 // Login access
 function loginAccess(
-    $password,
-    $hash_password,
-    $email,
-    $row,
-    $result,
-    $key
-) {
-    $response = new Response();
-    $error = [];
-    $returnData = [];
-    if (password_verify($password, $hash_password)) {
-        try {
-            $payload = array(
-                "iss" => "localhost", // A string containing the name or identifier of the issuer application.
-                "aud" => "tm",
-                "iat" => time(),  // timestamp of token issuing.
-                "data" => array("email" => $email, "data" => $row), // App payload
-            );
-            $jwt = JWT::encode($payload, $key, 'HS256');
-
-            if ($row['role_code'] == 'r_is_developer') {
-                $user_key = $row['user_system_password'];
-                $role = strtolower($row['role_name']);
-                $fname = mb_substr($row['user_system_fname'], 0, 1);
-                $lname = mb_substr($row['user_system_lname'], 0, 1);
-                $nickName = "$lname$fname";
-            } else {
-                $user_key = $row['user_other_password'];
-                $role = strtolower($row['role_name']);
-                $fname = mb_substr($row['user_other_fname'], 0, 1);
-                $lname = mb_substr($row['user_other_lname'], 0, 1);
-                $nickName = "$lname$fname";
-            }
-
-            http_response_code(200);
-            $returnData["data"] = [
-                array_merge(
-                    (array)$row,
-                    array('user_key' => $user_key),
-                    array('role' => $role),
-                    array('nickName' => $nickName),
-                    array('server_date' => date('Y-m-d'))
-                ),
-                $jwt
-            ];
-            $returnData["count"] = $result->rowCount();
-            $returnData["success"] = true;
-            $returnData["message"] = "Access granted.";
-            $returnData["server_datetime"] = date('Y-m-d H:i:s');
-            $response->setData($returnData);
-            $response->send();
-            exit;
-        } catch (Throwable $e) {
-            returnHandleError('Error', "Login Error", $e->getMessage());
-        }
-    } else {
-        $response->setSuccess(false);
-        $error["count"] = 0;
-        $error["success"] = false;
-        $error['error'] = "Invalid email or password.";
-        $response->setData($error);
-        $response->send();
-        exit;
-    }
-    checkEndpoint();
-    http_response_code(200);
-    checkAccess();
-}
-
-// Login access
-function loginDonorAccess(
     $password,
     $hash_password,
     $email,
@@ -774,64 +693,6 @@ function getQueriedData($query)
     $response->setData($returnData);
     $response->send();
     exit;
-}
-// get total time spent
-function getTimeSpent($time_in, $time_out)
-{
-    // // Creating DateTime objects
-    // $timeObject1 = date_create($time_in);
-    // $timeObject2 = date_create($time_out);
-
-    // // Calculating the difference between time objects
-    // $interval = date_diff($timeObject1, $timeObject2);
-    // // $hours = $interval->h;
-
-    // $minutes = $interval->days * 24 * 60;
-    // $minutes += $interval->h * 60;
-    // $minutes += $interval->i;
-
-    // $totalHrsDecimal = $minutes * (1 / 60);
-    // return number_format($totalHrsDecimal, 4);
-
-    $start = new DateTime($time_in);
-    $end = new DateTime($time_out);
-    $diff = $start->diff($end);
-
-    $daysInSecs = $diff->format('%r%a') * 24 * 60 * 60;
-    $hoursInSecs = $diff->h * 60 * 60;
-    $minsInSecs = $diff->i * 60;
-
-    $seconds = $daysInSecs + $hoursInSecs + $minsInSecs + $diff->s;
-
-    $totalHrsDecimal = $seconds * (1 / 3600);
-
-    return number_format($totalHrsDecimal, 2);
-}
-
-// get total time spent in seconds
-function calculateTimeSpent($time_in, $time_out)
-{
-
-    $start = new DateTime($time_in);
-    $end = new DateTime($time_out);
-    $diff = $start->diff($end);
-
-    $daysInSecs = $diff->format('%r%a') * 24 * 60 * 60;
-    $hoursInSecs = $diff->h * 60 * 60;
-    $minsInSecs = $diff->i * 60;
-
-    $seconds = $daysInSecs + $hoursInSecs + $minsInSecs + $diff->s;
-
-    return $seconds;
-}
-
-function console_log($output, $with_script_tags = true)
-{
-    $js_code = 'console.log(' . json_encode($output, JSON_HEX_TAG) . ');';
-    if ($with_script_tags) {
-        $js_code = '<script>' . $js_code . '</script>';
-    }
-    echo $js_code;
 }
 
 function checkFilterByStatus($object)

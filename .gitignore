@@ -12,11 +12,10 @@ dist
 dist-ssr
 *.local
 
-# API
-rest/v1/notification/PHPMailer
-rest/v1/jwt
-rest/v1/notification/html
+# API 
+rest/v1/lib 
 rest/v1/google-api
+rest/v1/core/env.php
 apikey.php
 
 # KEY

@@ -262,7 +262,11 @@ export const MobileTopBar = ({ userCredentials, onMenuOpen }) => (
   <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-slate-100 shrink-0">
     <div className="flex items-center gap-2.5">
       <div className="size-7 rounded-lg bg-primary/10 flex items-center justify-center">
-        src={`${webAppLogo}`}
+        <img
+          src={`${webAppLogo}`}
+          alt="Kaleidoscope"
+          className="size-4 object-contain"
+        />
       </div>
       <div>
         <p className="text-sm font-bold text-dark-900 leading-tight">

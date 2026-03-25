@@ -6,17 +6,15 @@ class Database
 
     public static function connectDb()
     {
-        // // Development
-        // $host = "localhost";
+        // // SAMPLE
+        // $host = DB_HOST;
         // $dbname = "dbebtpqmtfksdq";
         // $username = "frontli5_fbs";
-        // $password = "6o~q%}%U^&67";
-
-        // Localhost
-        $host = "localhost";
-        $dbname = "viter_wfs_donation_v1";
-        $username = "root";
-        $password = "";
+        // $password = "6o~q%}%U^&67"; 
+        $host = getenv("DB_HOST");
+        $dbname = getenv("DB_NAME");
+        $username = getenv("DB_USERNAME");
+        $password = getenv("DB_PASSWORD");
 
         if (self::$dbConnection === null) {
             self::$dbConnection = new PDO("mysql:host={$host};dbname={$dbname};", $username, $password, [PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);

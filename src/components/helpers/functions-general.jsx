@@ -9,6 +9,7 @@ export const apiVersion = import.meta.env.VITE_APP_DEV_API_VERSION;
 export const devApiUrl = `${urlPath}/rest`;
 export const devBaseImgUrl = `${urlPath}/img`;
 export const devBaseUrl = `${urlPath}`;
+export const setTimeZone = "Asia/Taipei";
 export const developerRole = "developer";
 export const adminRole = "admin";
 export const studentRole = "student";
@@ -81,7 +82,7 @@ export const getUrlParam = (id) => {
 
 // storage after login
 export function setStorageRoute(jwt) {
-  localStorage.setItem("wfstoken", JSON.stringify({ token: jwt }));
+  localStorage.setItem("kalv1token", JSON.stringify({ token: jwt }));
 }
 
 // formatting date

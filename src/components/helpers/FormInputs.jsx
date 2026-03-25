@@ -87,6 +87,12 @@ export const InputText = ({
 
   return (
     <>
+      {label !== "" && typeof label !== "undefined" && (
+        <label htmlFor={props.id || props.name}>
+          {required && <span className="text-alert">*</span>}
+          {label}
+        </label>
+      )}
       <input
         {...field}
         {...props}
@@ -100,12 +106,6 @@ export const InputText = ({
         }}
         ref={refVal}
       />
-      {label !== "" && typeof label !== "undefined" && (
-        <label htmlFor={props.id || props.name}>
-          {required && <span className="text-alert">*</span>}
-          {label}
-        </label>
-      )}
 
       {meta.touched && meta.error ? (
         <span className="error-show">{meta.error}</span>

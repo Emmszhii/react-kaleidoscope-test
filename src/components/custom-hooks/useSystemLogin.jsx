@@ -18,7 +18,7 @@ const useSystemLogin = (navigate) => {
       });
 
       if (typeof login === "undefined" || !login.success) {
-        localStorage.removeItem("wfstoken");
+        localStorage.removeItem("kalv1token");
         setLoading(false);
       } else {
         checkRoleToRedirect(navigate, login.data);

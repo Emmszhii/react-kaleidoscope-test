@@ -1,3 +1,4 @@
+import LogoReactSvg from "@/assets/svg/LogoReactSvg";
 import {
   devBaseImgUrl,
   devNavUrl,
@@ -16,6 +17,7 @@ import {
 } from "react-icons/fi";
 import { HiOutlineTicket } from "react-icons/hi";
 import { Link } from "react-router-dom";
+import webAppLogo from "@/assets/img/webAppLogo.png";
 
 const NAV_ITEMS = [
   {
@@ -83,7 +85,6 @@ const NavItem = ({
   setOpenDropdown,
 }) => {
   const { store, dispatch } = React.useContext(StoreContext);
-  console.log(store.credentials);
   const role = store.credentials.data.role;
 
   const isActive =
@@ -101,54 +102,61 @@ const NavItem = ({
 
   return (
     <li>
-      <button
-        onClick={handleClick}
-        className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group
+      {hasChildren ? (
+        <button
+          onClick={handleClick}
+          className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group
           ${
             isActive
               ? "bg-primary/10 text-primary"
               : "text-dark-500 hover:bg-slate-50 hover:text-dark-700"
           }`}
-      >
-        <item.icon
-          size={15}
-          className={`shrink-0 transition-colors ${
-            isActive
-              ? "text-primary"
-              : "text-dark-400 group-hover:text-dark-500"
-          }`}
-        />
-        {hasChildren ? (
-          <span className="flex-1 truncate text-left">{item.label}</span>
-        ) : (
-          <Link to={`${devNavUrl}/${role}/${item.path}`}>{item.label}</Link>
-        )}
-        {hasChildren && (
-          <FiChevronDown
-            size={13}
-            className={`shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""} ${
-              isActive ? "text-primary" : "text-dark-400"
+        >
+          <item.icon
+            size={15}
+            className={`shrink-0 transition-colors ${
+              isActive
+                ? "text-primary"
+                : "text-dark-400 group-hover:text-dark-500"
             }`}
           />
-        )}
-      </button>
+          <span className="flex-1 truncate text-left">{item.label}</span>
 
+          {hasChildren && (
+            <FiChevronDown
+              size={13}
+              className={`shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : ""} ${
+                isActive ? "text-primary" : "text-dark-400"
+              }`}
+            />
+          )}
+        </button>
+      ) : (
+        <Link
+          to={`${devNavUrl}/${role}/${item.path}`}
+          className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group
+          ${
+            isActive
+              ? "bg-primary/10 text-primary"
+              : "text-dark-500 hover:bg-slate-50 hover:text-dark-700"
+          }`}
+        >
+          <item.icon
+            size={15}
+            className={`shrink-0 transition-colors ${
+              isActive
+                ? "text-primary"
+                : "text-dark-400 group-hover:text-dark-500"
+            }`}
+          />
+          <span className="flex-1 truncate text-left">{item.label}</span>
+        </Link>
+      )}
       {/* Dropdown children */}
       {hasChildren && isOpen && (
         <ul className="mt-0.5 ml-6 space-y-0.5 border-slate-100 pl-3">
           {item.children.map((child) => (
             <li key={child.id}>
-              {/* <button
-                onClick={() => onNavigate(child.id)}
-                className={`w-full text-left text-xs px-2 py-2 rounded-lg font-medium transition-all duration-150
-                  ${
-                    active === child.id
-                      ? "text-primary"
-                      : "text-dark-400 hover:text-dark-600 hover:bg-slate-50"
-                  }`}
-              >
-                {child.label}
-              </button> */}
               <Link
                 to={`${devNavUrl}/${role}/${item.path}/${child.path}`}
                 className={`w-full text-left text-xs px-2 py-2 rounded-lg font-medium transition-all duration-150
@@ -169,7 +177,7 @@ const NavItem = ({
 };
 
 // ── Desktop Sidebar ───────────────────────────────────────────────────────────
-export const DesktopNav = ({ active, onNavigate, adminUser }) => {
+export const DesktopNav = ({ active, onNavigate, userCredentials }) => {
   const [openDropdown, setOpenDropdown] = React.useState(null);
 
   return (
@@ -177,9 +185,8 @@ export const DesktopNav = ({ active, onNavigate, adminUser }) => {
       {/* Brand */}
       <div className="flex items-center gap-3 px-4 py-4 border-b border-slate-100">
         <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-          {/* <LogoReactSvg width={16} height={16} /> */}
           <img
-            src={`/img/logo.png`}
+            src={`${webAppLogo}`}
             alt="Kaleidoscope"
             className="size-4 object-contain"
           />
@@ -189,7 +196,7 @@ export const DesktopNav = ({ active, onNavigate, adminUser }) => {
             Kaleidoscope
           </p>
           <p className="text-[10px] text-primary font-semibold leading-tight mt-0.5 tracking-wide uppercase">
-            Admin Console
+            {userCredentials.role} Console
           </p>
         </div>
       </div>
@@ -214,15 +221,15 @@ export const DesktopNav = ({ active, onNavigate, adminUser }) => {
       <div className="mt-auto px-3 py-4 border-t border-slate-100">
         <div className="flex items-center gap-2.5">
           <div className="size-8 rounded-full bg-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
-            {adminUser.avatar ? (
+            {userCredentials.avatar ? (
               <img
-                src={adminUser.avatar}
-                alt={adminUser.name}
+                src={userCredentials.avatar}
+                alt={userCredentials.name}
                 className="size-full object-cover"
               />
             ) : (
               <span className="text-[10px] font-bold text-dark-500">
-                {adminUser.name
+                {userCredentials.name
                   .split(" ")
                   .map((n) => n[0])
                   .join("")}
@@ -231,10 +238,10 @@ export const DesktopNav = ({ active, onNavigate, adminUser }) => {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold text-dark-800 truncate leading-tight">
-              {adminUser.name}
+              {userCredentials.name}
             </p>
             <p className="text-[10px] text-dark-400 truncate leading-tight mt-0.5">
-              {adminUser.role}
+              {userCredentials.role}
             </p>
           </div>
           <button
@@ -251,15 +258,11 @@ export const DesktopNav = ({ active, onNavigate, adminUser }) => {
 };
 
 // ── Mobile Top Bar ────────────────────────────────────────────────────────────
-export const MobileTopBar = ({ adminUser, onMenuOpen }) => (
+export const MobileTopBar = ({ userCredentials, onMenuOpen }) => (
   <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-slate-100 shrink-0">
     <div className="flex items-center gap-2.5">
       <div className="size-7 rounded-lg bg-primary/10 flex items-center justify-center">
-        <img
-          src={`${devBaseImgUrl}/logo.png`}
-          alt="logo"
-          className="size-3.5 object-contain"
-        />
+        src={`${webAppLogo}`}
       </div>
       <div>
         <p className="text-sm font-bold text-dark-900 leading-tight">
@@ -273,7 +276,7 @@ export const MobileTopBar = ({ adminUser, onMenuOpen }) => (
     <div className="flex items-center gap-2">
       <div className="size-7 rounded-full bg-slate-200 flex items-center justify-center">
         <span className="text-[9px] font-bold text-dark-500">
-          {adminUser.name
+          {userCredentials.name
             .split(" ")
             .map((n) => n[0])
             .join("")}
@@ -290,7 +293,12 @@ export const MobileTopBar = ({ adminUser, onMenuOpen }) => (
 );
 
 // ── Mobile Drawer ─────────────────────────────────────────────────────────────
-export const MobileDrawer = ({ active, onNavigate, adminUser, onClose }) => {
+export const MobileDrawer = ({
+  active,
+  onNavigate,
+  userCredentials,
+  onClose,
+}) => {
   const [openDropdown, setOpenDropdown] = useState(null);
 
   return (
@@ -348,7 +356,7 @@ export const MobileDrawer = ({ active, onNavigate, adminUser, onClose }) => {
           <div className="flex items-center gap-2.5">
             <div className="size-8 rounded-full bg-slate-200 flex items-center justify-center shrink-0">
               <span className="text-[10px] font-bold text-dark-500">
-                {adminUser.name
+                {userCredentials.name
                   .split(" ")
                   .map((n) => n[0])
                   .join("")}
@@ -356,10 +364,10 @@ export const MobileDrawer = ({ active, onNavigate, adminUser, onClose }) => {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-semibold text-dark-800 truncate">
-                {adminUser.name}
+                {userCredentials.name}
               </p>
               <p className="text-[10px] text-dark-400 truncate mt-0.5">
-                {adminUser.role}
+                {userCredentials.role}
               </p>
             </div>
             <button
@@ -400,7 +408,7 @@ export const MobileBottomNav = ({ active, onNavigate }) => {
 
 // ── Default export ────────────────────────────────────────────────────────────
 const Navigation = ({ activeItem = "dashboard", onNavigate, user }) => {
-  const adminUser = user ?? {
+  const userCredentials = user ?? {
     name: "Alex Rivera",
     role: "Super Admin",
     avatar: null,
@@ -409,7 +417,7 @@ const Navigation = ({ activeItem = "dashboard", onNavigate, user }) => {
     <DesktopNav
       active={activeItem}
       onNavigate={onNavigate ?? (() => {})}
-      adminUser={adminUser}
+      userCredentials={userCredentials}
     />
   );
 };

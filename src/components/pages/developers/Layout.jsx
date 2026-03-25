@@ -7,14 +7,9 @@ import {
   MobileTopBar,
 } from "./Navigations";
 
-const ADMIN_USER = {
-  name: "Alex Rivera",
-  role: "Super Admin",
-  avatar: null,
-};
-
 const Layout = ({ menu = "", children }) => {
   const { store, dispatch } = React.useContext(StoreContext);
+  const userCredentials = store.credentials.data;
   const [drawerOpen, setDrawerOpen] = React.useState(false);
 
   const handleNavigate = () => {};
@@ -26,17 +21,17 @@ const Layout = ({ menu = "", children }) => {
           <DesktopNav
             active={menu}
             onNavigate={handleNavigate} // ← was setActiveTab
-            adminUser={ADMIN_USER}
+            userCredentials={userCredentials}
           />
           <MobileTopBar
-            adminUser={ADMIN_USER}
+            userCredentials={userCredentials}
             onMenuOpen={() => setDrawerOpen(true)}
           />
           {drawerOpen && (
             <MobileDrawer
               active={menu}
               onNavigate={handleNavigate} // ← was setActiveTab
-              adminUser={ADMIN_USER}
+              userCredentials={userCredentials}
               onClose={() => setDrawerOpen(false)}
             />
           )}

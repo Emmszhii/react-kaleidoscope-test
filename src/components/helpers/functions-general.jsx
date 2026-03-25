@@ -7,7 +7,7 @@ export const urlPath = import.meta.env.VITE_APP_DEV_URL_PATH;
 export const apiVersion = import.meta.env.VITE_APP_DEV_API_VERSION;
 
 export const devApiUrl = `${urlPath}/rest`;
-export const devBaseImgUrl = `${urlPath}/public/img`;
+export const devBaseImgUrl = `${urlPath}/img`;
 export const devBaseUrl = `${urlPath}`;
 export const developerRole = "developer";
 export const adminRole = "admin";

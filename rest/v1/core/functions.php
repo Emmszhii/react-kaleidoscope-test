@@ -197,28 +197,21 @@ function loginAccess(
             );
             $jwt = JWT::encode($payload, $key, 'HS256');
 
-            if ($row['role_code'] == 'r_is_developer') {
-                $user_key = $row['user_system_password'];
-                $role = strtolower($row['role_name']);
-                $fname = mb_substr($row['user_system_fname'], 0, 1);
-                $lname = mb_substr($row['user_system_lname'], 0, 1);
-                $nickName = "$lname$fname";
-            } else {
-                $user_key = $row['user_other_password'];
-                $role = strtolower($row['role_name']);
-                $fname = mb_substr($row['user_other_fname'], 0, 1);
-                $lname = mb_substr($row['user_other_lname'], 0, 1);
-                $nickName = "$lname$fname";
-            }
+            $user_key = $row['user_account_password'];
+            $role = strtolower($row['role_name']);
+            $fname = mb_substr($row['user_account_first_name'], 0, 1);
+            $lname = mb_substr($row['user_account_last_name'], 0, 1);
+            $nickName = "{$fname}{$lname}";
 
             http_response_code(200);
             $returnData["data"] = [
                 array_merge(
                     (array)$row,
-                    array('user_key' => $user_key),
+                    // array('user_key' => $user_key),
                     array('role' => $role),
                     array('nickName' => $nickName),
-                    array('server_date' => date('Y-m-d'))
+                    array('server_date' => date('Y-m-d')),
+                    array('server_datetime' => date('Y-m-d H:i:s'))
                 ),
                 $jwt
             ];
@@ -246,8 +239,8 @@ function loginAccess(
     checkAccess();
 }
 
-// Token for system user
-function tokenOther(
+// Token users
+function tokenUsers(
     $object,
     $token,
     $key
@@ -257,29 +250,21 @@ function tokenOther(
     if (!empty($token)) {
         try {
             $decoded = JWT::decode($token, $key, array('HS256'));
-            $object->user_other_email = $decoded->data->email;
+            $object->user_account_email = $decoded->data->email;
             $result = checkLogin($object);
             $row = $result->fetch(PDO::FETCH_ASSOC);
-            // THROW PHP ERROR IF DATA NOT DEFINE.
-            if (!isset($decoded->data->data->user_other_fname)) throw new Error('Invalid account.');
             http_response_code(200);
-            $fname = mb_substr($decoded->data->data->user_other_fname, 0, 1);
-            $lname = mb_substr($decoded->data->data->user_other_lname, 0, 1);
-            $donorId = $decoded->data->data->user_other_donor_id ?? 0; //
+            $fname = mb_substr($decoded->data->data->user_account_first_name, 0, 1);
+            $lname = mb_substr($decoded->data->data->user_account_last_name, 0, 1);
+            $profileId = $decoded->data->data->user_account_profile_id; //
             $nickName = "$lname$fname";
-            $donorData = []; //
-
-            if ($donorId > 0) { //
-                $object->user_other_donor_id = $donorId; //
-                $donorQuery = $object->readDonorById(); //
-                $donorData = $donorQuery->fetch(PDO::FETCH_ASSOC); //
-                if ($donorData['donor_is_active'] == 0) returnError('Access denied.'); //
-            } //
-
+            $decodedUserPwKey = $decoded->data->data->user_account_password;
+            $databaseUserPwKey = $row['user_account_password'];
+            // IF PASSWORD IS NOT SAME WITH KEY USER SHOULD BE LOGOUT.
+            if ($decodedUserPwKey !== $databaseUserPwKey) throw new Error('Invalid account.');
             $returnData["data"] = array_merge(
                 (array)$row,
-                (array)$donorData,
-                array('user_key' => $decoded->data->data->user_other_password), // data from login
+                // array('user_key' => $decoded->data->data->user_account_password), // data from login
                 array('role' => strtolower($decoded->data->data->role_name)),
                 array('nickName' => $nickName),
                 array('server_date' => date('Y-m-d'))
@@ -301,61 +286,6 @@ function tokenOther(
     http_response_code(200);
     checkAccess();
 }
-
-// Token for system user
-function tokenSystem(
-    $object,
-    $token,
-    $key
-) {
-    $response = new Response();
-    $error = [];
-    $returnData = [];
-
-    if (!empty($token)) {
-        try {
-            $decoded = JWT::decode($token, $key, array('HS256'));
-            $object->user_system_email = $decoded->data->email;
-            $result = checkLogin($object);
-            $row = $result->fetch(PDO::FETCH_ASSOC);
-            // THROW PHP ERROR IF DATA NOT DEFINE.
-            if (!isset($decoded->data->data->user_system_fname)) throw new Error('Invalid account.');
-            http_response_code(200);
-            $fname = mb_substr($decoded->data->data->user_system_fname, 0, 1);
-            $lname = mb_substr($decoded->data->data->user_system_lname, 0, 1);
-            $nickName = "$lname$fname";
-
-            $returnData["data"] = array_merge(
-                (array)$row,
-                array('user_key' => $decoded->data->data->user_system_password), // data from login
-                array('role' => strtolower($decoded->data->data->role_name)),
-                array('nickName' => $nickName),
-                array('server_date' => date('Y-m-d'))
-            );
-            $returnData["count"] = $result->rowCount();
-            $returnData["success"] = true;
-            $returnData["message"] = "Access granted.";
-            $returnData["server_datetime"] = date('Y-m-d H:i:s');
-            $response->setData($returnData);
-            $response->send();
-            return $returnData;
-        } catch (Throwable $e) {
-            returnHandleError('Error', "Login System Error", $e->getMessage());
-        }
-    } else {
-        $response->setSuccess(false);
-        $error["count"] = 0;
-        $error["success"] = false;
-        $error['error'] = "No token found.";
-        $response->setData($error);
-        $response->send();
-        exit;
-    }
-    checkEndpoint();
-    http_response_code(200);
-    checkAccess();
-}
-
 
 // Read
 function checkReadQuery($query, $total_result, $object_total, $object_start)
@@ -589,6 +519,14 @@ function isEmailExist($object, $email)
     checkExistence($count, "{$email} already exist.");
 }
 
+// check email profile
+function isEmailProfileExist($object, $email)
+{
+    $query = $object->checkEmailProfile();
+    $count = $query->rowCount();
+    checkExistence($count, "{$email} already exist.");
+}
+
 // check id
 function isIdExist($object)
 {
@@ -600,7 +538,7 @@ function isIdExist($object)
 // compare name
 function compareName($object, $name_old, $name)
 {
-    if (strtolower($name_old) !=  strtolower($name)) {
+    if (strtolower($name_old) != strtolower($name)) {
         isNameExist($object, $name);
     }
 }
@@ -608,11 +546,18 @@ function compareName($object, $name_old, $name)
 // compare email
 function compareEmail($object, $email_old, $email)
 {
-    if (strtolower($email_old) !=  strtolower($email)) {
+    if (strtolower($email_old) != strtolower($email)) {
         isEmailExist($object, $email);
     }
 }
 
+// compare email
+function compareEmailProfile($object, $email_old, $email)
+{
+    if (strtolower($email_old) != strtolower($email)) {
+        isEmailProfileExist($object, $email);
+    }
+}
 
 // check association
 function isAssociated($object)

@@ -52,12 +52,6 @@ const NAV_ITEMS = [
     children: [
       { id: "settings-users", path: `/users`, label: "Users" },
       {
-        id: "settings-developers",
-        path: `/developers`,
-        label: "Developers",
-        isDeveloper: true,
-      },
-      {
         id: "settings-roles",
         path: `/roles`,
         label: "Roles",

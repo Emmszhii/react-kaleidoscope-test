@@ -171,8 +171,8 @@ class Role
     public function checkUserSystemAssociation()
     {
         try {
-            $sql = "select user_system_role_id from {$this->tblUserSystem} ";
-            $sql .= "where user_system_role_id = :role_aid ";
+            $sql = "select user_account_role_id from {$this->tblUserSystem} ";
+            $sql .= "where user_account_role_id = :role_aid ";
             $query = $this->connection->prepare($sql);
             $query->execute([
                 "role_aid" => "{$this->role_aid}",
@@ -186,8 +186,8 @@ class Role
     public function checkUserOtherAssociation()
     {
         try {
-            $sql = "select user_other_role_id from {$this->tblUserOther} ";
-            $sql .= "where user_other_role_id = :role_aid ";
+            $sql = "select user_account_role_id from {$this->tblUserOther} ";
+            $sql .= "where user_account_role_id = :role_aid ";
             $query = $this->connection->prepare($sql);
             $query->execute([
                 "role_aid" => "{$this->role_aid}",

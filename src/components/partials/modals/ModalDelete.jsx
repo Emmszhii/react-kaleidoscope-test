@@ -22,6 +22,7 @@ const ModalDelete = ({
   msg,
   successMsg,
   item = "",
+  dataItem = null,
   queryKey = "",
   pageLink = null, // direct page to if success query
 }) => {
@@ -54,6 +55,7 @@ const ModalDelete = ({
   const handleYes = async () => {
     // mutate data
     mutation.mutate({
+      ...dataItem,
       ...item,
       item: item,
     });

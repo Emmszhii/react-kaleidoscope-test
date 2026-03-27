@@ -37,18 +37,9 @@ const ModalReset = ({
     item,
   });
 
-  const firstName =
-    dataItem.role_code == "r_is_developer"
-      ? dataItem.user_system_fname
-      : dataItem.user_other_fname;
-  const lastName =
-    dataItem.role_code == "r_is_developer"
-      ? dataItem.user_system_lname
-      : dataItem.user_other_lname;
-  const email =
-    dataItem.role_code == "r_is_developer"
-      ? dataItem.user_system_email
-      : dataItem.user_other_email;
+  const firstName = dataItem.user_account_first_name;
+  const lastName = dataItem.user_account_last_name;
+  const email = dataItem.user_account_email;
   const fullName = `${firstName} ${lastName}`;
 
   const mutation = useMutation({

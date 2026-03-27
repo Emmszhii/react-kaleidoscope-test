@@ -25,19 +25,12 @@ const ModalSuspend = ({
   const queryClient = useQueryClient();
 
   const roleIsSystem = dataItem.role_code == "r_is_developer";
-  const firstName = roleIsSystem
-    ? dataItem.user_system_fname
-    : dataItem.user_other_fname;
-  const lastName = roleIsSystem
-    ? dataItem.user_system_lname
-    : dataItem.user_other_lname;
-  const email = roleIsSystem
-    ? dataItem.user_system_email
-    : dataItem.user_other_email;
+  const firstName = dataItem.user_account_first_name;
+  const lastName = dataItem.user_account_last_name;
+  const email = dataItem.user_account_email;
   const fullName = `${firstName} ${lastName}`;
-  const loginEmail = roleIsSystem
-    ? dataItem.user_system_email == store.credentials.data.user_system_email
-    : dataItem.user_other_email == store.credentials.data.user_other_email;
+  const loginEmail =
+    dataItem.user_account_email == store.credentials.data.user_account_email;
 
   const mutation = useMutation({
     mutationFn: (values) => queryData(mysqlApiArchive, "put", values),
@@ -63,6 +56,7 @@ const ModalSuspend = ({
     // mutate data
     mutation.mutate({
       isActive: 0,
+      ...dataItem,
     });
   };
 
@@ -79,7 +73,7 @@ const ModalSuspend = ({
           <div className="bg-white p-6 pt-10 text-center rounded-lg">
             <FaQuestion className="my-2 mx-auto animate-bounce h-11 w-11 text-red-700" />
             <p className="text-sm">
-              {item === store.credentials.data.user_system_email &&
+              {item === store.credentials.data.user_account_email &&
               store.credentials.data.role_code == "r_is_developer"
                 ? "Suspending your own account will make you unable to login and use the system. You will also be automatically logged out. Do you still want to proceed?"
                 : msg}

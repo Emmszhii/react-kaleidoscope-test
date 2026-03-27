@@ -16,7 +16,14 @@ import { FaQuestion } from "react-icons/fa";
 import ButtonSpinner from "../spinners/ButtonSpinner";
 import MessageError from "../MessageError";
 
-const ModalArchive = ({ mysqlApiArchive, msg, successMsg, item, queryKey }) => {
+const ModalArchive = ({
+  mysqlApiArchive,
+  msg,
+  successMsg,
+  item,
+  dataItem = null,
+  queryKey,
+}) => {
   const { store, dispatch } = React.useContext(StoreContext);
   const queryClient = useQueryClient();
 
@@ -41,6 +48,7 @@ const ModalArchive = ({ mysqlApiArchive, msg, successMsg, item, queryKey }) => {
   const handleYes = async () => {
     // mutate data
     mutation.mutate({
+      ...dataItem,
       isActive: 0,
     });
   };

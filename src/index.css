@@ -173,7 +173,7 @@
     @apply absolute -top-2.5 left-2 bg-white;
   }
   .form-input label {
-    @apply block text-xs font-semibold text-black/90 mb-1.5 bg-transparent;
+    @apply static block text-xs font-semibold text-black/90 mb-1.5 bg-transparent;
   }
   input,
   select {

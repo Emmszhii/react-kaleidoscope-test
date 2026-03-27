@@ -41,6 +41,7 @@ const ModalRestore = ({ mysqlApiRestore, msg, successMsg, item, queryKey }) => {
   const handleYes = async () => {
     // mutate data
     mutation.mutate({
+      ...item,
       isActive: 1,
     });
   };

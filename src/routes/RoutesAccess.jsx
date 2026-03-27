@@ -1,8 +1,8 @@
-import Login          from "@/components/pages/access/login/Login";
 import ForgotPassword from "@/components/pages/access/forgot-password/ForgotPassword";
-import ResetPassword  from "@/components/pages/access/reset-password/ResetPassword";
-import SetPassword    from "@/components/pages/access/set-password/SetPassword";
-import Container      from "@/components/pages/student/Container";
+import Login from "@/components/pages/access/login/Login";
+import ResetPassword from "@/components/pages/access/reset-password/ResetPassword";
+import SetPassword from "@/components/pages/access/set-password/SetPassword";
+import Container from "@/components/pages/student/Container";
 
 export const routesAccess = [
   {
@@ -10,18 +10,21 @@ export const routesAccess = [
     element: <Login />,
   },
   {
+    path: `/portal/login`,
+    element: <Login />,
+  },
+  {
     path: `/portal/forgot-password`,
     element: <ForgotPassword />,
   },
   {
-    path: `/portal/reset-password`,   // expects ?token=xxx in the URL
+    path: `/portal/reset-password`, // expects ?token=xxx in the URL
     element: <ResetPassword />,
   },
   {
-    path: `/portal/set-password`,     // expects ?token=xxx&email=xxx in the URL
+    path: `/portal/create-password`, // expects ?token=xxx&email=xxx in the URL
     element: <SetPassword />,
   },
-  
   {
     path: `/portal/student`,
     element: <Container />,

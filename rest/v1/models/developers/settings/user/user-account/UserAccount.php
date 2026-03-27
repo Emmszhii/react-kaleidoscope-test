@@ -73,7 +73,6 @@ class UserAccount
                 "user_account_email" => $this->user_account_email,
             ]);
         } catch (PDOException $ex) {
-            returnError($ex);
             $query = false;
         }
         return $query;
@@ -83,7 +82,10 @@ class UserAccount
     public function readKey()
     {
         try {
-            $sql = "select user_account_key from {$this->tblUserAccount} ";
+            $sql = "select ";
+            $sql .= "user_account_key, ";
+            $sql .= "user_account_email ";
+            $sql .= "from {$this->tblUserAccount} ";
             $sql .= "where user_account_key = :user_account_key ";
             $query = $this->connection->prepare($sql);
             $query->execute([

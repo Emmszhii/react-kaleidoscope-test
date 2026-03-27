@@ -78,7 +78,7 @@ const ModalDelete = ({
           <div className="bg-white p-6 pt-10 text-center rounded-lg">
             <FaQuestion className="my-2 mx-auto animate-bounce h-11 w-11 text-red-700" />
             <p className="text-sm">{msg}</p>
-            <p className="text-sm font-bold break-words">
+            <p className="text-sm font-bold wrap-break-words">
               {isEmptyItem(item?.name, "")}
             </p>
             {store.error && <MessageError />}

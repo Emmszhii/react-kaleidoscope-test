@@ -6,7 +6,7 @@ import { StoreContext } from "@/store/StoreContext";
 import React from "react";
 import { queryData } from "./queryData";
 
-const useOtherLogin = (navigate) => {
+const useAccountLogin = (navigate) => {
   const { store, dispatch } = React.useContext(StoreContext);
   const [loginLoading, setLoading] = React.useState(true);
 
@@ -44,4 +44,4 @@ const useOtherLogin = (navigate) => {
   return { loginLoading };
 };
 
-export default useOtherLogin;
+export default useAccountLogin;

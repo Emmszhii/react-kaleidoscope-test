@@ -38,15 +38,13 @@ RewriteRule ^user-account/verify-email/([A-Za-z0-9-]+)$ controllers/developers/s
 RewriteRule ^user-account/search-active-donor$ controllers/developers/settings/user/user-account/search-active-donor.php [L] 
 RewriteRule ^user-account/read-check-email-exist$ controllers/developers/settings/user/user-account/read-check-email-exist.php [L] 
 
-### NOTIFICATUION SETTINGS ###
-RewriteRule ^notification$ controllers/developers/settings/notification/notifications.php [L]
-RewriteRule ^notification/([0-9]+)$ controllers/developers/settings/notification/notifications.php?id=$1 [L]
-RewriteRule ^notification/active/([0-9]+)$ controllers/developers/settings/notification/active.php?id=$1 [L]
-RewriteRule ^notification/page/([0-9]+)$ controllers/developers/settings/notification/page.php?start=$1 [L]
-RewriteRule ^notification/search$ controllers/developers/settings/notification/search.php [L]
-RewriteRule ^notification/read-by-purpose$ controllers/developers/settings/notification/read-by-purpose.php [L]
+### NOTIFICATION SETTINGS ###
+RewriteRule ^notification$ controllers/developers/settings/notifications/notifications.php [L]
+RewriteRule ^notification/([0-9]+)$ controllers/developers/settings/notifications/notifications.php?id=$1 [L]
+RewriteRule ^notification/active/([0-9]+)$ controllers/developers/settings/notifications/active.php?id=$1 [L]
+RewriteRule ^notification/page/([0-9]+)$ controllers/developers/settings/notifications/page.php?start=$1 [L]
 
-### NOTIFICATUION SETTINGS ###
+### ANNOUNCEMENTS ###
 RewriteRule ^announcements$ controllers/developers/announcements/announcements.php [L]
 RewriteRule ^announcements/([0-9]+)$ controllers/developers/announcements/announcements.php?id=$1 [L]
 RewriteRule ^announcements/active/([0-9]+)$ controllers/developers/announcements/active.php?id=$1 [L]

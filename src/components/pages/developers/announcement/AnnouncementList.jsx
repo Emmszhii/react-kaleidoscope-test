@@ -257,7 +257,7 @@ const AnnouncementList = ({ setItemEdit, itemEdit }) => {
                     return (
                       <tr key={key} className="sm:table-row group relative">
                         <td className="capitalize">
-                          {counter++}.. {item.announcement_title}
+                          {counter++}. {item.announcement_title}
                         </td>
                         <td className="capitalize">
                           {formatDate(

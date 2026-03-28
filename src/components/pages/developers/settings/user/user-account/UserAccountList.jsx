@@ -136,7 +136,7 @@ const UserAccountList = ({ setItemEdit, itemEdit }) => {
 
   return (
     <>
-      <div className="hidden sm:block">
+      <div className="mt-5 md:mt-0">
         <div className="mt-3">
           {/* FILTER SEARCH */}
           <div className="flex flex-col sm:flex-row justify-between gap-2 pr-0 ">

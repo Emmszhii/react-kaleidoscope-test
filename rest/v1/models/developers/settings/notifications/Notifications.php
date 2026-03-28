@@ -2,58 +2,54 @@
 
 class Notifications
 {
-    public $notification_aid;
-    public $notification_is_active;
-    public $notification_purpose;
-    public $notification_first_name;
-    public $notification_last_name;
-    public $notification_email;
-    public $notification_created;
-    public $notification_updated;
+    public $notifications_aid;
+    public $notifications_is_active;
+    public $notifications_first_name;
+    public $notifications_last_name;
+    public $notifications_email;
+    public $notifications_created;
+    public $notifications_datetime;
 
     public $connection;
     public $lastInsertedId;
 
-    public $notification_fullname;
-    public $column_start;
-    public $column_total;
-    public $column_search;
+    public $notifications_fullname;
+    public $start;
+    public $total;
+    public $search;
 
     public $tblNotification;
 
     public function __construct($db)
     {
         $this->connection = $db;
-        $this->tblNotification = "kalv1_notification";
+        $this->tblNotification = "kalv1_notifications";
     }
 
     public function create()
     {
         try {
             $sql = "insert into {$this->tblNotification} ";
-            $sql .= "( notification_is_active, ";
-            $sql .= "notification_first_name, ";
-            $sql .= "notification_last_name, ";
-            $sql .= "notification_purpose, ";
-            $sql .= "notification_email, ";
-            $sql .= "notification_created, ";
-            $sql .= "notification_updated ) values ( ";
-            $sql .= ":notification_is_active, ";
-            $sql .= ":notification_first_name, ";
-            $sql .= ":notification_last_name, ";
-            $sql .= ":notification_purpose, ";
-            $sql .= ":notification_email, ";
-            $sql .= ":notification_created, ";
-            $sql .= ":notification_updated ) ";
+            $sql .= "( notifications_is_active, ";
+            $sql .= "notifications_first_name, ";
+            $sql .= "notifications_last_name, ";
+            $sql .= "notifications_email, ";
+            $sql .= "notifications_created, ";
+            $sql .= "notifications_datetime ) values ( ";
+            $sql .= ":notifications_is_active, ";
+            $sql .= ":notifications_first_name, ";
+            $sql .= ":notifications_last_name, ";
+            $sql .= ":notifications_email, ";
+            $sql .= ":notifications_created, ";
+            $sql .= ":notifications_datetime ) ";
             $query = $this->connection->prepare($sql);
             $query->execute([
-                "notification_is_active" => $this->notification_is_active,
-                "notification_first_name" => $this->notification_first_name,
-                "notification_last_name" => $this->notification_last_name,
-                "notification_purpose" => $this->notification_purpose,
-                "notification_email" => $this->notification_email,
-                "notification_created" => $this->notification_created,
-                "notification_updated" => $this->notification_updated,
+                "notifications_is_active" => $this->notifications_is_active,
+                "notifications_first_name" => $this->notifications_first_name,
+                "notifications_last_name" => $this->notifications_last_name,
+                "notifications_email" => $this->notifications_email,
+                "notifications_created" => $this->notifications_created,
+                "notifications_datetime" => $this->notifications_datetime,
             ]);
             $this->lastInsertedId = $this->connection->lastInsertId();
         } catch (PDOException $ex) {
@@ -67,12 +63,31 @@ class Notifications
         try {
             $sql = "select ";
             $sql .= "*, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) as notification_fullname, ";
-            $sql .= "CONCAT(notification_first_name, ' ', notification_last_name) as fullname ";
+            $sql .= "CONCAT(notifications_last_name,', ',notifications_first_name) as notifications_fullname, ";
+            $sql .= "CONCAT(notifications_first_name,' ',notifications_last_name) as fullname ";
             $sql .= "from {$this->tblNotification} ";
-            $sql .= "order by notification_is_active desc, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) asc ";
-            $query = $this->connection->query($sql);
+            $sql .= "where true ";
+            $sql .= $this->notifications_is_active != "" ? "and notifications_is_active = :notifications_is_active " : " ";
+            $sql .= $this->search != "" ? "and ( " : " ";
+            $sql .= $this->search != "" ? "notifications_first_name like :notifications_first_name " : " ";
+            $sql .= $this->search != "" ? "or notifications_last_name like :notifications_last_name " : " ";
+            $sql .= $this->search != "" ? "or notifications_email like :notifications_email " : " ";
+            $sql .= $this->search != "" ? "or CONCAT(notifications_first_name,' ',notifications_last_name) like :first_fullname " : " ";
+            $sql .= $this->search != "" ? "or CONCAT(notifications_last_name,', ',notifications_first_name) like :last_fullname " : " ";
+            $sql .= $this->search != "" ? " ) " : " ";
+            $sql .= "order by notifications_is_active desc, ";
+            $sql .= "CONCAT(notifications_last_name, ', ', notifications_first_name) asc ";
+            $query = $this->connection->prepare($sql);
+            $query->execute([
+                ...$this->notifications_is_active != "" ? ["notifications_is_active" => $this->notifications_is_active] : [],
+                ...$this->search != "" ? [
+                    "notifications_first_name" => "%{$this->search}%",
+                    "notifications_last_name" => "%{$this->search}%",
+                    "notifications_email" => "%{$this->search}%",
+                    "first_fullname" => "%{$this->search}%",
+                    "last_fullname" => "%{$this->search}%",
+                ] : [],
+            ]);
         } catch (PDOException $ex) {
             $query = false;
         }
@@ -84,135 +99,34 @@ class Notifications
         try {
             $sql = "select ";
             $sql .= "*, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) as notification_fullname, ";
-            $sql .= "CONCAT(notification_first_name, ' ', notification_last_name) as fullname ";
+            $sql .= "CONCAT(notifications_last_name,', ',notifications_first_name) as notifications_fullname, ";
+            $sql .= "CONCAT(notifications_first_name,' ',notifications_last_name) as fullname ";
             $sql .= "from {$this->tblNotification} ";
-            $sql .= "order by notification_is_active desc, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) asc ";
+            $sql .= "where true ";
+            $sql .= $this->notifications_is_active != "" ? "and notifications_is_active = :notifications_is_active " : " ";
+            $sql .= $this->search != "" ? "and ( " : " ";
+            $sql .= $this->search != "" ? "notifications_first_name like :notifications_first_name " : " ";
+            $sql .= $this->search != "" ? "or notifications_last_name like :notifications_last_name " : " ";
+            $sql .= $this->search != "" ? "or notifications_email like :notifications_email " : " ";
+            $sql .= $this->search != "" ? "or CONCAT(notifications_first_name,' ',notifications_last_name) like :first_fullname " : " ";
+            $sql .= $this->search != "" ? "or CONCAT(notifications_last_name,', ',notifications_first_name) like :last_fullname " : " ";
+            $sql .= $this->search != "" ? " ) " : " ";
+            $sql .= "order by notifications_is_active desc, ";
+            $sql .= "CONCAT(notifications_last_name, ', ', notifications_first_name) asc ";
             $sql .= "limit :start, ";
             $sql .= ":total ";
             $query = $this->connection->prepare($sql);
             $query->execute([
-                "start" => $this->column_start - 1,
-                "total" => $this->column_total,
-            ]);
-        } catch (PDOException $ex) {
-            $query = false;
-        }
-        return $query;
-    }
-
-    public function search()
-    {
-        try {
-            $sql = "select ";
-            $sql .= "*, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) as notification_fullname, ";
-            $sql .= "CONCAT(notification_first_name, ' ', notification_last_name) as fullname ";
-            $sql .= "from {$this->tblNotification} ";
-            $sql .= "where ( notification_last_name like :notification_last_name ";
-            $sql .= "or notification_first_name like :notification_first_name ";
-            $sql .= "or notification_purpose like :notification_purpose ";
-            $sql .= "or notification_email like :notification_email ";
-            $sql .= "or CONCAT(notification_last_name, ', ', notification_first_name) like :notification_fullname ";
-            $sql .= "or CONCAT(notification_first_name, ' ', notification_last_name) like :fullname ";
-            $sql .= ") ";
-            $sql .= "order by notification_is_active desc, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) asc ";
-            $query = $this->connection->prepare($sql);
-            $query->execute([
-                "notification_last_name" => "%{$this->column_search}%",
-                "notification_first_name" => "%{$this->column_search}%",
-                "notification_fullname" => "%{$this->column_search}%",
-                "fullname" => "%{$this->column_search}%",
-                "notification_purpose" => "%{$this->column_search}%",
-                "notification_email" => "%{$this->column_search}%",
-            ]);
-        } catch (PDOException $ex) {
-            $query = false;
-        }
-        return $query;
-    }
-
-    public function searchChildren()
-    {
-        try {
-            $sql = "select ";
-            $sql .= "*, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) as notification_fullname, ";
-            $sql .= "CONCAT(notification_first_name, ' ', notification_last_name) as fullname ";
-            $sql .= "from {$this->tblNotification} ";
-            $sql .= "where ( notification_last_name like :notification_last_name ";
-            $sql .= "or notification_first_name like :notification_first_name ";
-            $sql .= "or notification_purpose like :notification_purpose ";
-            $sql .= "or notification_email like :notification_email ";
-            $sql .= "or CONCAT(notification_last_name, ', ', notification_first_name) like :notification_fullname ";
-            $sql .= "or CONCAT(notification_first_name, ' ', notification_last_name) like :fullname ";
-            $sql .= ") ";
-            $sql .= "and notification_is_active = '1' ";
-            $sql .= "order by notification_is_active desc, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) asc ";
-            $query = $this->connection->prepare($sql);
-            $query->execute([
-                "notification_last_name" => "%{$this->column_search}%",
-                "notification_first_name" => "%{$this->column_search}%",
-                "notification_fullname" => "%{$this->column_search}%",
-                "fullname" => "%{$this->column_search}%",
-                "notification_purpose" => "%{$this->column_search}%",
-                "notification_email" => "%{$this->column_search}%",
-            ]);
-        } catch (PDOException $ex) {
-            $query = false;
-        }
-        return $query;
-    }
-
-    public function filterByStatus()
-    {
-        try {
-            $sql = "select ";
-            $sql .= "*, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) as notification_fullname, ";
-            $sql .= "CONCAT(notification_first_name, ' ', notification_last_name) as fullname ";
-            $sql .= "from {$this->tblNotification} ";
-            $sql .= "where notification_is_active = :notification_is_active ";
-            $sql .= "order by notification_is_active desc, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) asc ";
-            $query = $this->connection->prepare($sql);
-            $query->execute([
-                "notification_is_active" => $this->notification_is_active,
-            ]);
-        } catch (PDOException $ex) {
-            $query = false;
-        }
-        return $query;
-    }
-
-    public function filterByStatusAndSearch()
-    {
-        try {
-            $sql = "select ";
-            $sql .= "*, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) as notification_fullname, ";
-            $sql .= "CONCAT(notification_first_name, ' ', notification_last_name) as fullname ";
-            $sql .= "from {$this->tblNotification} ";
-            $sql .= "where notification_is_active = :notification_is_active ";
-            $sql .= "and ( notification_last_name like :notification_last_name ";
-            $sql .= "or notification_first_name like :notification_first_name ";
-            $sql .= "or notification_purpose like :notification_purpose ";
-            $sql .= "or notification_email like :notification_email ";
-            $sql .= "or CONCAT(notification_last_name, ', ', notification_first_name) like :notification_fullname ";
-            $sql .= ") ";
-            $sql .= "order by notification_is_active desc, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) asc ";
-            $query = $this->connection->prepare($sql);
-            $query->execute([
-                "notification_last_name" => "%{$this->column_search}%",
-                "notification_first_name" => "%{$this->column_search}%",
-                "notification_fullname" => "%{$this->column_search}%",
-                "notification_purpose" => "%{$this->column_search}%",
-                "notification_email" => "%{$this->column_search}%",
-                "notification_is_active" => $this->notification_is_active,
+                "start" => $this->start - 1,
+                "total" => $this->total,
+                ...$this->notifications_is_active != "" ? ["notifications_is_active" => $this->notifications_is_active] : [],
+                ...$this->search != "" ? [
+                    "notifications_first_name" => "%{$this->search}%",
+                    "notifications_last_name" => "%{$this->search}%",
+                    "notifications_email" => "%{$this->search}%",
+                    "first_fullname" => "%{$this->search}%",
+                    "last_fullname" => "%{$this->search}%",
+                ] : [],
             ]);
         } catch (PDOException $ex) {
             $query = false;
@@ -225,15 +139,15 @@ class Notifications
         try {
             $sql = "select ";
             $sql .= "*, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) as notification_fullname, ";
-            $sql .= "CONCAT(notification_first_name, ' ', notification_last_name) as fullname ";
+            $sql .= "CONCAT(notifications_last_name,', ',notifications_first_name) as notifications_fullname, ";
+            $sql .= "CONCAT(notifications_first_name,' ',notifications_last_name) as fullname ";
             $sql .= "from {$this->tblNotification} ";
-            $sql .= "where notification_aid = :notification_aid ";
-            $sql .= "order by notification_is_active desc, ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) asc ";
+            $sql .= "where notifications_aid = :notifications_aid ";
+            $sql .= "order by notifications_is_active desc, ";
+            $sql .= "CONCAT(notifications_last_name, ', ', notifications_first_name) asc ";
             $query = $this->connection->prepare($sql);
             $query->execute([
-                "notification_aid" => $this->notification_aid,
+                "notifications_aid" => $this->notifications_aid,
             ]);
         } catch (PDOException $ex) {
             $query = false;
@@ -246,20 +160,18 @@ class Notifications
     {
         try {
             $sql = "update {$this->tblNotification} set ";
-            $sql .= "notification_first_name = :notification_first_name, ";
-            $sql .= "notification_last_name = :notification_last_name, ";
-            $sql .= "notification_purpose = :notification_purpose, ";
-            $sql .= "notification_email = :notification_email, ";
-            $sql .= "notification_updated = :notification_updated ";
-            $sql .= "where notification_aid = :notification_aid ";
+            $sql .= "notifications_first_name = :notifications_first_name, ";
+            $sql .= "notifications_last_name = :notifications_last_name, ";
+            $sql .= "notifications_email = :notifications_email, ";
+            $sql .= "notifications_datetime = :notifications_datetime ";
+            $sql .= "where notifications_aid = :notifications_aid ";
             $query = $this->connection->prepare($sql);
             $query->execute([
-                "notification_first_name" => $this->notification_first_name,
-                "notification_last_name" => $this->notification_last_name,
-                "notification_purpose" => $this->notification_purpose,
-                "notification_email" => $this->notification_email,
-                "notification_updated" => $this->notification_updated,
-                "notification_aid" => $this->notification_aid,
+                "notifications_first_name" => $this->notifications_first_name,
+                "notifications_last_name" => $this->notifications_last_name,
+                "notifications_email" => $this->notifications_email,
+                "notifications_datetime" => $this->notifications_datetime,
+                "notifications_aid" => $this->notifications_aid,
             ]);
         } catch (PDOException $ex) {
             $query = false;
@@ -271,14 +183,14 @@ class Notifications
     {
         try {
             $sql = "update {$this->tblNotification} set ";
-            $sql .= "notification_is_active = :notification_is_active, ";
-            $sql .= "notification_updated = :notification_updated ";
-            $sql .= "where notification_aid = :notification_aid ";
+            $sql .= "notifications_is_active = :notifications_is_active, ";
+            $sql .= "notifications_datetime = :notifications_datetime ";
+            $sql .= "where notifications_aid = :notifications_aid ";
             $query = $this->connection->prepare($sql);
             $query->execute([
-                "notification_is_active" => $this->notification_is_active,
-                "notification_updated" => $this->notification_updated,
-                "notification_aid" => $this->notification_aid,
+                "notifications_is_active" => $this->notifications_is_active,
+                "notifications_datetime" => $this->notifications_datetime,
+                "notifications_aid" => $this->notifications_aid,
             ]);
         } catch (PDOException $ex) {
             $query = false;
@@ -290,10 +202,10 @@ class Notifications
     {
         try {
             $sql = "delete from {$this->tblNotification} ";
-            $sql .= "where notification_aid = :notification_aid ";
+            $sql .= "where notifications_aid = :notifications_aid ";
             $query = $this->connection->prepare($sql);
             $query->execute([
-                "notification_aid" => $this->notification_aid,
+                "notifications_aid" => $this->notifications_aid,
             ]);
         } catch (PDOException $ex) {
             $query = false;
@@ -307,15 +219,13 @@ class Notifications
     {
         try {
             $sql = "select ";
-            $sql .= "CONCAT(notification_last_name, ', ', notification_first_name) as notification_fullname, ";
-            $sql .= "CONCAT(notification_first_name, ' ', notification_last_name) as fullname ";
+            $sql .= "CONCAT(notifications_last_name,', ',notifications_first_name) as notifications_fullname, ";
+            $sql .= "CONCAT(notifications_first_name,' ',notifications_last_name) as fullname ";
             $sql .= "from {$this->tblNotification} ";
-            $sql .= "where CONCAT(notification_last_name, ', ', notification_first_name) = :notification_fullname ";
-            $sql .= "and notification_purpose = :notification_purpose ";
+            $sql .= "where CONCAT(notifications_first_name,', ',notifications_last_name) = :notifications_fullname ";
             $query = $this->connection->prepare($sql);
             $query->execute([
-                "notification_fullname" => "{$this->notification_fullname}",
-                "notification_purpose" => "{$this->notification_purpose}",
+                "notifications_fullname" => "{$this->notifications_fullname}",
             ]);
         } catch (PDOException $ex) {
             $query = false;
@@ -327,33 +237,12 @@ class Notifications
     {
         try {
             $sql = "select ";
-            $sql .= "notification_email ";
+            $sql .= "notifications_email ";
             $sql .= "from {$this->tblNotification} ";
-            $sql .= "where notification_email = :notification_email ";
-            $sql .= "and notification_purpose = :notification_purpose ";
+            $sql .= "where notifications_email = :notifications_email ";
             $query = $this->connection->prepare($sql);
             $query->execute([
-                "notification_email" => "{$this->notification_email}",
-                "notification_purpose" => "{$this->notification_purpose}",
-            ]);
-        } catch (PDOException $ex) {
-            $query = false;
-        }
-        return $query;
-    }
-
-    public function readByPurpose()
-    {
-        try {
-            $sql = "select ";
-            $sql .= "* ";
-            $sql .= "from {$this->tblNotification} ";
-            $sql .= "where ";
-            $sql .= "notification_is_active = 1 ";
-            $sql .= "and notification_purpose = :notification_purpose ";
-            $query = $this->connection->prepare($sql);
-            $query->execute([
-                "notification_purpose" => "{$this->notification_purpose}",
+                "notifications_email" => "{$this->notifications_email}",
             ]);
         } catch (PDOException $ex) {
             $query = false;

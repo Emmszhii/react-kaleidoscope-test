@@ -100,7 +100,7 @@ const RolesList = ({ setItemEdit, itemEdit }) => {
               Role Name
             </span>
           </div>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-dark-400">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-dark-400 pr-4">
             Actions
           </span>
         </div>

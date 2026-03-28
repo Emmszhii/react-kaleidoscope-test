@@ -1,15 +1,20 @@
 import { StoreContext } from "@/store/StoreContext";
 import React from "react";
 import Layout from "../../Layout";
+import NotificationsList from "./NotificationsList";
+import ModalAddNotifications from "./ModalAddNotifications";
 
 const Notifications = () => {
   const { store, dispatch } = React.useContext(StoreContext);
+  const [itemEdit, setItemEdit] = React.useState(null);
 
   return (
     <>
       <Layout menu="settings-notifications">
-        <div className="flex flex-col h-full bg-slate-50 overflow-y-auto"></div>
+        <NotificationsList setItemEdit={setItemEdit} itemEdit={itemEdit} />
       </Layout>
+
+      {store.isAdd && <ModalAddNotifications itemEdit={itemEdit} />}
     </>
   );
 };

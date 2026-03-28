@@ -161,14 +161,14 @@ const NavItem = ({
       )}
       {/* Dropdown children */}
       {hasChildren && isOpen && (
-        <ul className="mt-0.5 ml-6 space-y-0.5 border-slate-100 pl-3">
+        <ul className="mt-0.5 pl-9 space-y-0.5 border-slate-100 max-w-full">
           {item.children.map((child) => {
             if (child.isDeveloper && !roleIsDeveloper) return;
             return (
-              <li key={child.id}>
+              <li key={child.id} className="w-full">
                 <Link
                   to={`${devNavUrl}/${role}/${item.path}/${child.path}`}
-                  className={`w-full text-left text-xs px-2 py-2 rounded-lg font-medium transition-all duration-150
+                  className={`block w-full text-left text-xs px-2 py-2 rounded-lg font-medium transition-all duration-150
                   ${
                     active === child.id
                       ? "text-primary"

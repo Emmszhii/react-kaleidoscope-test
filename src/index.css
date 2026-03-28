@@ -246,7 +246,7 @@
     /* @apply last-of-type:bg-dark/30; */
     @apply bg-dark/30;
   }
-  .backdrop:last {
+  .backdrop {
     @apply last:bg-dark/30;
   }
 }

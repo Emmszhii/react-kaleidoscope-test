@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Sep 11, 2025 at 08:07 AM
+-- Generation Time: Mar 28, 2026 at 03:46 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -42,6 +42,12 @@ CREATE TABLE `kalv1_user_profile` (
 --
 -- Dumping data for table `kalv1_user_profile`
 --
+
+INSERT INTO `kalv1_user_profile` (`user_profile_aid`, `user_profile_is_active`, `user_profile_first_name`, `user_profile_middle_name`, `user_profile_last_name`, `user_profile_fullname`, `user_profile_email`, `user_profile_created`, `user_profile_datetime`) VALUES
+(1, 1, 'johns', '', 'cena', 'johns cena', 'kanjikunshiro@gmail.com', '2026-03-27 23:41:01', '2026-03-28 10:21:00'),
+(6, 1, 'James', '', 'Reid', 'James Reid', 'emmszhii@gmail.com', '2026-03-28 10:24:18', '2026-03-28 10:24:18'),
+(7, 1, 'Malu', '', 'Piton', 'Malu Piton', 'kanjikunshiro01@gmail.com', '2026-03-28 10:38:31', '2026-03-28 10:38:31');
+
 --
 -- Indexes for dumped tables
 --
@@ -60,7 +66,7 @@ ALTER TABLE `kalv1_user_profile`
 -- AUTO_INCREMENT for table `kalv1_user_profile`
 --
 ALTER TABLE `kalv1_user_profile`
-  MODIFY `user_profile_aid` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `user_profile_aid` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

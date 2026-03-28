@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Sep 11, 2025 at 02:51 AM
+-- Generation Time: Mar 28, 2026 at 03:46 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -39,7 +39,13 @@ CREATE TABLE `kalv1_roles` (
 
 --
 -- Dumping data for table `kalv1_roles`
--- 
+--
+
+INSERT INTO `kalv1_roles` (`role_aid`, `role_is_active`, `role_code`, `role_name`, `role_description`, `role_created`, `role_datetime`) VALUES
+(1, 1, 'r_is_developer', 'Developer', 'developer', '2026-03-25 19:39:06', '2026-03-28 10:37:56'),
+(3, 1, 'r_is_admin', 'Admin', 'This is for role of Administrator', '2026-03-28 10:11:40', '2026-03-28 10:11:40'),
+(4, 1, 'r_is_student', 'Student', 'Role is Student', '2026-03-28 10:38:08', '2026-03-28 10:38:08');
+
 --
 -- Indexes for dumped tables
 --
@@ -58,7 +64,7 @@ ALTER TABLE `kalv1_roles`
 -- AUTO_INCREMENT for table `kalv1_roles`
 --
 ALTER TABLE `kalv1_roles`
-  MODIFY `role_aid` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `role_aid` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

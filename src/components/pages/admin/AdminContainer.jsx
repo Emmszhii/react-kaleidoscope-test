@@ -12,6 +12,7 @@ import Announcements from "./Tab/Announcement";
 import Users from "./Tab/Settings/User";
 import Roles from "./Tab/Settings/Roles";
 import Notifications from "./Tab/Settings/Notification";
+import Chatbot from "../../partials/chatbot/Chatbot";
 // ── Placeholder pages ─────────────────────────────────────────────────────────
 const Placeholder = ({ title }) => (
   <div className="flex flex-col h-full items-center justify-center gap-2 bg-slate-50 text-dark-400">
@@ -96,6 +97,9 @@ const AdminContainer = () => {
           {/* ← was setActiveTab */}
         </div>
       </main>
+
+      {/* Admin-only chatbot widget */}
+      <Chatbot />
     </div>
   );
 };

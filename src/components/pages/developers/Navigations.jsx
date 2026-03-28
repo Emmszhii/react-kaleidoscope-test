@@ -1,8 +1,7 @@
-import LogoReactSvg from "@/assets/svg/LogoReactSvg";
-import {
-  devBaseImgUrl,
-  devNavUrl,
-} from "@/components/helpers/functions-general";
+import webAppLogo from "@/assets/img/webAppLogo.png";
+import { checkLocalStorage } from "@/components/helpers/CheckLocalStorage";
+import { devNavUrl } from "@/components/helpers/functions-general";
+import { setIsLogout } from "@/store/StoreAction";
 import { StoreContext } from "@/store/StoreContext";
 import React from "react";
 import {
@@ -17,7 +16,6 @@ import {
 } from "react-icons/fi";
 import { HiOutlineTicket } from "react-icons/hi";
 import { Link } from "react-router-dom";
-import webAppLogo from "@/assets/img/webAppLogo.png";
 
 const NAV_ITEMS = [
   {
@@ -66,8 +64,16 @@ const NAV_ITEMS = [
   },
 ];
 
-const handleLogout = () => {
-  window.location.href = "/";
+const handleLogout = (dispatch) => {
+  dispatch(setIsLogout(true));
+  setTimeout(() => {
+    if (checkLocalStorage() !== null) {
+      localStorage.removeItem("kalv1token");
+      window.location.replace(`${devNavUrl}/login`);
+      return;
+    }
+    dispatch(setIsLogout(false));
+  }, 1500);
 };
 
 // ── Nav Item ──────────────────────────────────────────────────────────────────
@@ -80,6 +86,7 @@ const NavItem = ({
 }) => {
   const { store, dispatch } = React.useContext(StoreContext);
   const role = store.credentials.data.role;
+  const roleIsDeveloper = store.credentials.data.role_code == "r_is_developer";
 
   const isActive =
     active === item.id || item.children?.some((c) => c.id === active);
@@ -93,6 +100,12 @@ const NavItem = ({
       onNavigate(item.id);
     }
   };
+
+  React.useEffect(() => {
+    if (window.location.pathname.includes("/settings")) {
+      setOpenDropdown("settings");
+    }
+  }, []);
 
   return (
     <li>
@@ -149,21 +162,24 @@ const NavItem = ({
       {/* Dropdown children */}
       {hasChildren && isOpen && (
         <ul className="mt-0.5 ml-6 space-y-0.5 border-slate-100 pl-3">
-          {item.children.map((child) => (
-            <li key={child.id}>
-              <Link
-                to={`${devNavUrl}/${role}/${item.path}/${child.path}`}
-                className={`w-full text-left text-xs px-2 py-2 rounded-lg font-medium transition-all duration-150
+          {item.children.map((child) => {
+            if (child.isDeveloper && !roleIsDeveloper) return;
+            return (
+              <li key={child.id}>
+                <Link
+                  to={`${devNavUrl}/${role}/${item.path}/${child.path}`}
+                  className={`w-full text-left text-xs px-2 py-2 rounded-lg font-medium transition-all duration-150
                   ${
                     active === child.id
                       ? "text-primary"
                       : "text-dark-400 hover:text-dark-600 hover:bg-slate-50"
                   }`}
-              >
-                {child.label}
-              </Link>
-            </li>
-          ))}
+                >
+                  {child.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
     </li>
@@ -172,6 +188,7 @@ const NavItem = ({
 
 // ── Desktop Sidebar ───────────────────────────────────────────────────────────
 export const DesktopNav = ({ active, onNavigate, userCredentials }) => {
+  const { store, dispatch } = React.useContext(StoreContext);
   const [openDropdown, setOpenDropdown] = React.useState(null);
 
   return (
@@ -217,29 +234,26 @@ export const DesktopNav = ({ active, onNavigate, userCredentials }) => {
           <div className="size-8 rounded-full bg-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
             {userCredentials.avatar ? (
               <img
-                src={userCredentials.avatar}
-                alt={userCredentials.name}
+                src={`${webAppLogo}`}
+                alt={userCredentials.user_profile_fullname}
                 className="size-full object-cover"
               />
             ) : (
-              <span className="text-[10px] font-bold text-dark-500">
-                {userCredentials.name
-                  .split(" ")
-                  .map((n) => n[0])
-                  .join("")}
+              <span className="uppercase text-[10px] font-bold text-dark-500">
+                {userCredentials.nickName}
               </span>
             )}
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold text-dark-800 truncate leading-tight">
-              {userCredentials.name}
+              {userCredentials.user_profile_fullname}
             </p>
-            <p className="text-[10px] text-dark-400 truncate leading-tight mt-0.5">
+            <p className="capitalize text-[10px] text-dark-400 truncate leading-tight mt-0.5">
               {userCredentials.role}
             </p>
           </div>
           <button
-            onClick={handleLogout}
+            onClick={() => handleLogout(dispatch)}
             className="shrink-0 p-1.5 rounded-lg text-dark-400 hover:text-red-500 hover:bg-red-50 transition-all duration-150"
             title="Sign out"
           >
@@ -273,11 +287,8 @@ export const MobileTopBar = ({ userCredentials, onMenuOpen }) => (
     </div>
     <div className="flex items-center gap-2">
       <div className="size-7 rounded-full bg-slate-200 flex items-center justify-center">
-        <span className="text-[9px] font-bold text-dark-500">
-          {userCredentials.name
-            .split(" ")
-            .map((n) => n[0])
-            .join("")}
+        <span className="uppercase text-[9px] font-bold text-dark-500">
+          {userCredentials.nickName}
         </span>
       </div>
       <button
@@ -297,6 +308,7 @@ export const MobileDrawer = ({
   userCredentials,
   onClose,
 }) => {
+  const { store, dispatch } = React.useContext(StoreContext);
   const [openDropdown, setOpenDropdown] = React.useState(null);
 
   return (
@@ -310,7 +322,7 @@ export const MobileDrawer = ({
           <div className="flex items-center gap-2.5">
             <div className="size-7 rounded-lg bg-primary/10 flex items-center justify-center">
               <img
-                src={`${devBaseImgUrl}/logo.png`}
+                src={`${webAppLogo}`}
                 alt="logo"
                 className="size-3.5 object-contain"
               />
@@ -353,23 +365,20 @@ export const MobileDrawer = ({
         <div className="px-3 py-4 border-t border-slate-100">
           <div className="flex items-center gap-2.5">
             <div className="size-8 rounded-full bg-slate-200 flex items-center justify-center shrink-0">
-              <span className="text-[10px] font-bold text-dark-500">
-                {userCredentials.name
-                  .split(" ")
-                  .map((n) => n[0])
-                  .join("")}
+              <span className="uppercase text-[10px] font-bold text-dark-500">
+                {userCredentials.nickName}
               </span>
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-semibold text-dark-800 truncate">
-                {userCredentials.name}
+                {userCredentials.user_profile_fullname}
               </p>
-              <p className="text-[10px] text-dark-400 truncate mt-0.5">
+              <p className="capitalize text-[10px] text-dark-400 truncate mt-0.5">
                 {userCredentials.role}
               </p>
             </div>
             <button
-              onClick={handleLogout}
+              onClick={() => handleLogout(dispatch)}
               className="p-1.5 rounded-lg text-dark-400 hover:text-red-500 hover:bg-red-50 transition-all"
             >
               <FiLogOut size={13} />

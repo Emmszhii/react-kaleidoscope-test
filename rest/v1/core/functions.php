@@ -202,11 +202,13 @@ function loginAccess(
             $fname = mb_substr($row['user_account_first_name'], 0, 1);
             $lname = mb_substr($row['user_account_last_name'], 0, 1);
             $nickName = "{$fname}{$lname}";
+            $dataRows = $row;
+            unset($dataRows['user_account_password']);
 
             http_response_code(200);
             $returnData["data"] = [
                 array_merge(
-                    (array)$row,
+                    (array)$dataRows,
                     // array('user_key' => $user_key),
                     array('role' => $role),
                     array('nickName' => $nickName),
@@ -262,8 +264,10 @@ function tokenUsers(
             $databaseUserPwKey = $row['user_account_password'];
             // IF PASSWORD IS NOT SAME WITH KEY USER SHOULD BE LOGOUT.
             if ($decodedUserPwKey !== $databaseUserPwKey) throw new Error('Invalid account.');
+            $dataRows = $decoded->data->data;
+            unset($dataRows->user_account_password);
             $returnData["data"] = array_merge(
-                (array)$row,
+                (array)$dataRows,
                 // array('user_key' => $decoded->data->data->user_account_password), // data from login
                 array('role' => strtolower($decoded->data->data->role_name)),
                 array('nickName' => $nickName),

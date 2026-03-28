@@ -11,6 +11,7 @@ import ServerError from "@/components/partials/ServerError";
 import ButtonSpinner from "@/components/partials/spinners/ButtonSpinner";
 import TableLoading from "@/components/partials/spinners/TableLoading";
 import {
+  setError,
   setIsAdd,
   setIsDelete,
   setIsRestore,

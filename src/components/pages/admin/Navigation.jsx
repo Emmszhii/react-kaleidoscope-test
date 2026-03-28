@@ -1,14 +1,14 @@
 import { devBaseImgUrl } from "@/components/helpers/functions-general";
-import React, { useState } from "react";
+import webAppLogo from "@/assets/img/webAppLogo.png";
+import { useState } from "react";
 import {
-  FiGrid,
-  FiMessageSquare,
   FiBell,
-  FiSettings,
-  FiLogOut,
   FiChevronDown,
-  FiSliders,
+  FiGrid,
+  FiLogOut,
   FiMenu,
+  FiSettings,
+  FiSliders,
   FiX,
 } from "react-icons/fi";
 import { HiOutlineTicket } from "react-icons/hi";
@@ -119,7 +119,7 @@ export const DesktopNav = ({ active, onNavigate, adminUser }) => {
       <div className="flex items-center gap-3 px-4 py-4 border-b border-slate-100">
         <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
           <img
-            src={`${devBaseImgUrl}/logo.png`}
+            src={`${webAppLogo}`}
             alt="Kaleidoscope"
             className="size-4 object-contain"
           />
@@ -196,7 +196,7 @@ export const MobileTopBar = ({ adminUser, onMenuOpen }) => (
     <div className="flex items-center gap-2.5">
       <div className="size-7 rounded-lg bg-primary/10 flex items-center justify-center">
         <img
-          src={`${devBaseImgUrl}/logo.png`}
+          src={`${webAppLogo}`}
           alt="logo"
           className="size-3.5 object-contain"
         />
@@ -244,7 +244,7 @@ export const MobileDrawer = ({ active, onNavigate, adminUser, onClose }) => {
           <div className="flex items-center gap-2.5">
             <div className="size-7 rounded-lg bg-primary/10 flex items-center justify-center">
               <img
-                src={`${devBaseImgUrl}/logo.png`}
+                src={`${webAppLogo}`}
                 alt="logo"
                 className="size-3.5 object-contain"
               />

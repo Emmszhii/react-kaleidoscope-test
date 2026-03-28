@@ -64,7 +64,7 @@ const ModalAddUserAccount = ({ itemEdit, filterActiveRole }) => {
                   ? `updated. ${emailMessage} ${
                       store.credentials.data.user_account_email ===
                       itemEdit.user_account_email
-                        ? "You will be automatically logged out."
+                        ? ""
                         : ""
                     }`
                   : "added, please check your email for verification."
@@ -73,10 +73,10 @@ const ModalAddUserAccount = ({ itemEdit, filterActiveRole }) => {
           );
           return;
         }
-        setIsSendingLoading(false);
-        setIsSuccessSendingEmail(false);
         setQueryCount((prev) => prev + 1);
         setTimeout(() => {
+          setIsSendingLoading(false);
+          setIsSuccessSendingEmail(false);
           dispatch(setIsAdd(false));
           dispatch(setSuccess(true));
           dispatch(
@@ -102,7 +102,9 @@ const ModalAddUserAccount = ({ itemEdit, filterActiveRole }) => {
           dispatch(setIsAccountUpdated(true));
         }
       }
-      setRecipientList([]);
+      setTimeout(() => {
+        setRecipientList([]);
+      }, 2000);
     },
   });
   const initVal = {

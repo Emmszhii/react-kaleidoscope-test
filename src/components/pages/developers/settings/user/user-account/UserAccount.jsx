@@ -12,6 +12,7 @@ import UserAccountList from "./UserAccountList";
 const UserAccount = () => {
   const { store, dispatch } = React.useContext(StoreContext);
   const [itemEdit, setItemEdit] = React.useState(null);
+  const roleIsDeveloper = store.credentials.data.role_code == "r_is_developer";
 
   const {
     isLoading,
@@ -24,9 +25,12 @@ const UserAccount = () => {
     "roles", // key
   );
 
-  const filterActiveRole = roles?.data.filter(
-    (item) => item.role_is_active == 1,
-  );
+  const filterActiveRole = roleIsDeveloper
+    ? roles?.data?.filter((item) => item.role_is_active == 1)
+    : roles?.data?.filter(
+        (item) =>
+          item.role_is_active == 1 && item.role_code != "r_is_developer",
+      );
 
   const handleAdd = () => {
     setItemEdit(null);

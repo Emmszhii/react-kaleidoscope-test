@@ -9,6 +9,7 @@ import {
 } from "@/components/helpers/functions-general";
 import MessageError from "@/components/partials/MessageError";
 import ButtonSpinner from "@/components/partials/spinners/ButtonSpinner";
+import TableLoading from "@/components/partials/spinners/TableLoading";
 import { setCreatePassSuccess, setMessage } from "@/store/StoreAction";
 import { StoreContext } from "@/store/StoreContext";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -165,29 +166,6 @@ const SetPassword = () => {
     dispatch(setCreatePassSuccess(true));
   }, []);
 
-  // TODO: pull from URL params — see notes above
-  const prefillEmail = "sarah.johnson@example.com";
-
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  const passedRules = rules.filter((r) => r.test(password));
-  const allRulesMet = passedRules.length === rules.length;
-  const passwordsMatch = password === confirm && confirm.length > 0;
-  const canSubmit = allRulesMet && passwordsMatch && !loading;
-
-  const handleSubmit = async () => {
-    if (!canSubmit) return;
-    setLoading(true);
-    setError("");
-    // TODO: replace with API call
-    await new Promise((r) => setTimeout(r, 900));
-    setLoading(false);
-    window.location.href = "/login";
-  };
-
   return (
     <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
       <div className="w-full max-w-3xl bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col sm:flex-row min-h-[500px]">
@@ -267,23 +245,29 @@ const SetPassword = () => {
           <div className="max-w-xs space-y-4">
             {isSuccess ? (
               <>
-                <FaCheck className="h-16 w-16 fill-success mx-auto mt-8" />
-                <h2 className="mb-4 mt-2 text-lg text-center">Success!</h2>
-                <p className="text-sm text-justify mb-6">
-                  Your password is set and ready to use. Click the button below
-                  to continue login
-                </p>
+                <div className="text-slate-400">
+                  <FaCheck className="h-16 w-16 fill-success mx-auto mt-8" />
+                  <h2 className="mb-4 mt-2 text-lg text-center">Success!</h2>
+                  <p className="text-xs text-justify mb-6">
+                    Your password is set and ready to use. Click the button
+                    below to continue login
+                  </p>
 
-                <p className="mt-2 text-sm">
-                  Go back to{" "}
-                  <a
-                    href={`${devNavUrl}/login`}
-                    className="w-full text-primary"
-                  >
-                    <u>Login</u>
-                  </a>
-                </p>
+                  <p className="mt-2 text-xs">
+                    Go back to{" "}
+                    <a
+                      href={`${devNavUrl}/login`}
+                      className="w-full text-primary"
+                    >
+                      <u>Login</u>
+                    </a>
+                  </p>
+                </div>
               </>
+            ) : isLoading ? (
+              <div>
+                <TableLoading cols={1} count={8} />
+              </div>
             ) : key?.count == 0 || paramKey === null || paramKey === "" ? (
               <>
                 <h5>Invalid Request.</h5>

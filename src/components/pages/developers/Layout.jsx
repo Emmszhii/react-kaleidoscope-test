@@ -1,4 +1,5 @@
 import ModalSuccess from "@/components/partials/modals/ModalSuccess";
+import FetchingSpinner from "@/components/partials/spinners/FetchingSpinner";
 import { setIsSearch } from "@/store/StoreAction";
 import { StoreContext } from "@/store/StoreContext";
 import React from "react";
@@ -18,8 +19,11 @@ const Layout = ({ menu = "", children }) => {
     dispatch(setIsSearch(false));
   };
 
+
   return (
     <>
+      {store.isLogout && <FetchingSpinner />}
+
       <div className="flex flex-col h-screen bg-slate-900 font-monrope-regular">
         <main className="flex-1 overflow-hidden border border-slate-200 shadow-xl flex flex-col md:flex-row bg-white min-h-0">
           <DesktopNav

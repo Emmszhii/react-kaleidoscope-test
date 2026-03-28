@@ -7,7 +7,7 @@ require '../../../../../core/header.php';
 require '../../../../../core/functions.php';
 require 'functions.php';
 // use JWT
-require '../../../../../jwt/vendor/autoload.php';
+require '../../../../../lib/jwt/vendor/autoload.php';
 // use needed classes
 require '../../../../../models/developers/settings/user/user-account/UserAccount.php';
 // check database connection

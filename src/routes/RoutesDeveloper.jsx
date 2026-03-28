@@ -2,6 +2,7 @@ import {
   developerRole,
   devNavUrl,
 } from "@/components/helpers/functions-general";
+import ProtectedRouteUsersAccount from "@/components/pages/access/ProtectedRouteUsersAccount";
 import AdminContainer from "@/components/pages/admin/AdminContainer";
 import Announcement from "@/components/pages/developers/announcement/Announcement";
 import ChatBot from "@/components/pages/developers/chatbot/ChatBot";
@@ -18,34 +19,66 @@ export const routesDeveloper = [
   },
   {
     path: `${devNavUrl}/${developerRole}`,
-    element: <Dashboard />,
+    element: (
+      <ProtectedRouteUsersAccount>
+        <Dashboard />
+      </ProtectedRouteUsersAccount>
+    ),
   },
   {
     path: `${devNavUrl}/${developerRole}/dashboard`,
-    element: <Dashboard />,
+    element: (
+      <ProtectedRouteUsersAccount>
+        <Dashboard />
+      </ProtectedRouteUsersAccount>
+    ),
   },
   {
     path: `${devNavUrl}/${developerRole}/chatbot`,
-    element: <ChatBot />,
+    element: (
+      <ProtectedRouteUsersAccount>
+        <ChatBot />
+      </ProtectedRouteUsersAccount>
+    ),
   },
   {
     path: `${devNavUrl}/${developerRole}/feedback`,
-    element: <Feedback />,
+    element: (
+      <ProtectedRouteUsersAccount>
+        <Feedback />
+      </ProtectedRouteUsersAccount>
+    ),
   },
   {
     path: `${devNavUrl}/${developerRole}/announcement`,
-    element: <Announcement />,
+    element: (
+      <ProtectedRouteUsersAccount>
+        <Announcement />
+      </ProtectedRouteUsersAccount>
+    ),
   },
   {
     path: `${devNavUrl}/${developerRole}/settings/notifications`,
-    element: <Notifications />,
+    element: (
+      <ProtectedRouteUsersAccount>
+        <Notifications />
+      </ProtectedRouteUsersAccount>
+    ),
   },
   {
     path: `${devNavUrl}/${developerRole}/settings/users`,
-    element: <UserAccount />,
+    element: (
+      <ProtectedRouteUsersAccount>
+        <UserAccount />
+      </ProtectedRouteUsersAccount>
+    ),
   },
   {
     path: `${devNavUrl}/${developerRole}/settings/roles`,
-    element: <Roles />,
+    element: (
+      <ProtectedRouteUsersAccount>
+        <Roles />
+      </ProtectedRouteUsersAccount>
+    ),
   },
 ];

@@ -1,6 +1,6 @@
-import { devBaseImgUrl } from "@/components/helpers/functions-general";
-import React, { useState } from "react";
-import { FiMessageSquare, FiBell, FiLogOut, FiMenu, FiX } from "react-icons/fi";
+import webAppLogo from "@/assets/img/webAppLogo.png";
+import { useState } from "react";
+import { FiBell, FiLogOut, FiMenu, FiMessageSquare, FiX } from "react-icons/fi";
 
 const NAV_ITEMS = [
   { id: "conversations", label: "Conversations", icon: FiMessageSquare },
@@ -18,7 +18,7 @@ export const DesktopNav = ({ active, onNavigate, studentUser }) => (
     <div className="flex items-center gap-3 px-5 py-5 border-b border-slate-100">
       <div className="size-9 rounded-xl flex items-center justify-center shrink-0">
         <img
-          src={`${devBaseImgUrl}/logo.png`}
+          src={`${webAppLogo}`}
           alt="Kaleidoscope logo"
           className="size-5 object-contain"
         />
@@ -111,11 +111,7 @@ export const DesktopNav = ({ active, onNavigate, studentUser }) => (
 export const MobileTopBar = ({ active, studentUser, onMenuOpen }) => (
   <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-slate-100 shrink-0">
     <div className="flex items-center gap-2.5">
-      <img
-        src={`${devBaseImgUrl}/logo.png`}
-        alt="logo"
-        className="size-5 object-contain"
-      />
+      <img src={`${webAppLogo}`} alt="logo" className="size-5 object-contain" />
       <span className="text-sm font-bold text-dark-900">Kaleidoscope</span>
     </div>
     <div className="flex items-center gap-2">
@@ -151,7 +147,7 @@ export const MobileDrawer = ({ active, onNavigate, studentUser, onClose }) => (
       <div className="flex items-center justify-between px-5 py-5 border-b border-slate-100">
         <div className="flex items-center gap-3">
           <img
-            src={`${devBaseImgUrl}/logo.png`}
+            src={`${webAppLogo}`}
             alt="logo"
             className="size-5 object-contain"
           />

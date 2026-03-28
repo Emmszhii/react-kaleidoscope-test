@@ -2,7 +2,7 @@ import ForgotPassword from "@/components/pages/access/forgot-password/ForgotPass
 import Login from "@/components/pages/access/login/Login";
 import ResetPassword from "@/components/pages/access/reset-password/ResetPassword";
 import SetPassword from "@/components/pages/access/set-password/SetPassword";
-import Container from "@/components/pages/student/Container";
+import Container from "@/components/pages/student-old/Container";
 
 export const routesAccess = [
   {

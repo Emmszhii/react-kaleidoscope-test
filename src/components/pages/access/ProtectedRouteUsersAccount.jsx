@@ -60,12 +60,13 @@ const ProtectedRouteUsersAccount = ({ children }) => {
           setCredentials({
             ...login.data,
             nickName:
-              login.data.user_other_fname[0] + login.data.user_other_lname[0],
+              login.data.user_account_first_name[0] +
+              login.data.user_account_last_name[0],
           }),
         );
         setIsAuth("123");
         setLoading(false);
-        delete login.data.user_other_password;
+        delete login.data.user_account_password;
         delete login.data.user_key;
         delete login.data.role_description;
         delete login.data.role_created;

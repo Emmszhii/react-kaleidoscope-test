@@ -23,10 +23,10 @@ import { FiMail, FiArrowRight, FiArrowLeft } from "react-icons/fi";
 // =============================================================================
 
 const ForgotPasswordOld = () => {
-  const [email, setEmail]   = useState("");
-  const [sent, setSent]     = useState(false);
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError]   = useState("");
+  const [error, setError] = useState("");
 
   const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
@@ -49,8 +49,7 @@ const ForgotPasswordOld = () => {
 
   return (
     <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-3xl bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col sm:flex-row min-h-[440px]">
-
+      <div className="w-full max-w-3xl bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col sm:flex-row min-h-110">
         {/* ── Left panel ── */}
         <div className="relative w-full sm:w-[45%] bg-slate-50 p-8 flex flex-col justify-between overflow-hidden">
           {/* Decorative blob */}
@@ -59,15 +58,23 @@ const ForgotPasswordOld = () => {
 
           {/* Brand */}
           <div className="flex items-center gap-2 relative z-10">
-            <img src="/logo.png" alt="Kaleidoscope" className="size-5 object-contain" />
-            <span className="text-xs font-bold text-primary tracking-wide">KaleidoscopeKids</span>
+            <img
+              src="/logo.png"
+              alt="Kaleidoscope"
+              className="size-5 object-contain"
+            />
+            <span className="text-xs font-bold text-primary tracking-wide">
+              KaleidoscopeKids
+            </span>
           </div>
 
           {/* Hero content */}
           <div className="relative z-10 space-y-4">
             {/* Illustration placeholder */}
-            <div className="w-full aspect-[4/3] rounded-2xl bg-gradient-to-br from-sky-50 to-primary/10
-              flex items-center justify-center overflow-hidden border border-slate-100">
+            <div
+              className="w-full aspect-4/3 rounded-2xl bg-linear-to-br from-sky-50 to-primary/10
+              flex items-center justify-center overflow-hidden border border-slate-100"
+            >
               <img
                 src="/illustration.png"
                 alt="illustration"
@@ -80,20 +87,41 @@ const ForgotPasswordOld = () => {
               {/* Fallback if no image */}
               <div className="hidden flex-col items-center gap-2 text-primary/30">
                 <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-                  <circle cx="24" cy="24" r="20" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
-                  <circle cx="24" cy="18" r="6" stroke="currentColor" strokeWidth="2" />
-                  <path d="M12 38c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  <circle
+                    cx="24"
+                    cy="24"
+                    r="20"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeDasharray="4 4"
+                  />
+                  <circle
+                    cx="24"
+                    cy="18"
+                    r="6"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M12 38c0-6.627 5.373-12 12-12s12 5.373 12 12"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
                 </svg>
               </div>
             </div>
 
             <div>
               <h2 className="text-lg font-extrabold text-slate-800 leading-tight">
-                A nurturing space<br />for little explorers.
+                A nurturing space
+                <br />
+                for little explorers.
               </h2>
               <p className="text-[11px] text-slate-400 mt-2 leading-relaxed">
-                Our mission is to provide a safe, engaging environment where children develop a lifelong
-                love for learning through discovery and creative play.
+                Our mission is to provide a safe, engaging environment where
+                children develop a lifelong love for learning through discovery
+                and creative play.
               </p>
             </div>
           </div>
@@ -101,7 +129,10 @@ const ForgotPasswordOld = () => {
           {/* Dots */}
           <div className="flex items-center gap-1.5 relative z-10">
             {[0, 1, 2].map((i) => (
-              <span key={i} className={`rounded-full transition-all ${i === 0 ? "size-2 bg-primary" : "size-1.5 bg-slate-300"}`} />
+              <span
+                key={i}
+                className={`rounded-full transition-all ${i === 0 ? "size-2 bg-primary" : "size-1.5 bg-slate-300"}`}
+              />
             ))}
           </div>
         </div>
@@ -116,19 +147,28 @@ const ForgotPasswordOld = () => {
                   Forgot your password?
                 </h1>
                 <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                  Enter your email address and we'll send you a link to reset your password.
+                  Enter your email address and we'll send you a link to reset
+                  your password.
                 </p>
               </div>
 
               {/* Email input */}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-slate-600">Email address</label>
+                <label className="text-xs font-semibold text-slate-600">
+                  Email address
+                </label>
                 <div className="relative">
-                  <FiMail size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <FiMail
+                    size={13}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
+                  />
                   <input
                     type="email"
                     value={email}
-                    onChange={(e) => { setEmail(e.target.value); setError(""); }}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setError("");
+                    }}
                     onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
                     placeholder="e.g. parent@example.com"
                     className="w-full pl-9 pr-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl
@@ -147,10 +187,13 @@ const ForgotPasswordOld = () => {
                   text-sm font-semibold rounded-xl hover:bg-primary/90 disabled:opacity-50
                   disabled:cursor-not-allowed transition-all duration-150 shadow-sm"
               >
-                {loading
-                  ? <span className="size-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
-                  : <>Send reset link <FiArrowRight size={14} /></>
-                }
+                {loading ? (
+                  <span className="size-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+                ) : (
+                  <>
+                    Send reset link <FiArrowRight size={14} />
+                  </>
+                )}
               </button>
 
               {/* Back to login */}
@@ -170,7 +213,9 @@ const ForgotPasswordOld = () => {
                 <FiMail size={22} className="text-emerald-500" />
               </div>
               <div>
-                <h1 className="text-lg font-extrabold text-slate-900">Check your inbox</h1>
+                <h1 className="text-lg font-extrabold text-slate-900">
+                  Check your inbox
+                </h1>
                 <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
                   We sent a password reset link to{" "}
                   <span className="font-semibold text-slate-700">{email}</span>.
@@ -187,7 +232,6 @@ const ForgotPasswordOld = () => {
             </div>
           )}
         </div>
-
       </div>
     </div>
   );

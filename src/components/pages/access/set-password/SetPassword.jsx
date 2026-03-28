@@ -120,7 +120,7 @@ const SetPassword = () => {
 
   return (
     <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-3xl bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col sm:flex-row min-h-[500px]">
+      <div className="w-full max-w-3xl bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col sm:flex-row min-h-125">
         {/* ── Left panel ── */}
         <div className="relative w-full sm:w-[42%] bg-primary flex flex-col justify-between p-8 overflow-hidden">
           {/* Grid texture */}

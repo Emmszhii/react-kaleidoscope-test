@@ -3,7 +3,7 @@ import { checkLocalStorage } from "@/components/helpers/CheckLocalStorage";
 import { devNavUrl } from "@/components/helpers/functions-general";
 import { setIsLogout } from "@/store/StoreAction";
 import { StoreContext } from "@/store/StoreContext";
-import { useState } from "react";
+import React from "react";
 import { FiBell, FiLogOut, FiMenu, FiMessageSquare, FiX } from "react-icons/fi";
 
 const NAV_ITEMS = [
@@ -275,7 +275,7 @@ export const MobileBottomNav = ({ active, onNavigate }) => (
 
 // ── Default export (used for desktop only, mobile handled in Container) ────────
 const Navigation = ({ activeItem = "conversations", onNavigate, user }) => {
-  const [active, setActive] = useState(activeItem);
+  const [active, setActive] = React.useState(activeItem);
 
   const handleNavigate = (id) => {
     setActive(id);

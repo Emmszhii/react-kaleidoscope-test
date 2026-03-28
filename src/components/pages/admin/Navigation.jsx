@@ -114,7 +114,7 @@ export const DesktopNav = ({ active, onNavigate, adminUser }) => {
   const [openDropdown, setOpenDropdown] = useState(null);
 
   return (
-    <aside className="hidden md:flex flex-col h-full w-[200px] lg:w-[220px] bg-white border-r border-slate-100 select-none shrink-0">
+    <aside className="hidden md:flex flex-col h-full w-50 lg:w-55 bg-white border-r border-slate-100 select-none shrink-0">
       {/* Brand */}
       <div className="flex items-center gap-3 px-4 py-4 border-b border-slate-100">
         <div className="size-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">

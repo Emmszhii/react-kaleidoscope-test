@@ -1,6 +1,7 @@
+import webAppLogo from "@/assets/img/webAppLogo.png";
 import { queryData } from "@/components/custom-hooks/queryData";
 import { InputText } from "@/components/helpers/FormInputs";
-import { apiVersion } from "@/components/helpers/functions-general";
+import { apiVersion, devNavUrl } from "@/components/helpers/functions-general";
 import {
   setError,
   setForgotPassSuccess,
@@ -43,7 +44,7 @@ const ForgotPassword = () => {
 
   const handleBack = () => {
     // TODO: replace with navigate("/") if using React Router
-    window.location.href = "/";
+    window.location.href = `${devNavUrl}`;
   };
 
   React.useEffect(() => {
@@ -62,7 +63,7 @@ const ForgotPassword = () => {
           {/* Brand */}
           <div className="flex items-center gap-2 relative z-10">
             <img
-              src="/logo.png"
+              src={`${webAppLogo}`}
               alt="Kaleidoscope"
               className="size-5 object-contain"
             />
@@ -181,7 +182,6 @@ const ForgotPassword = () => {
                 }}
               >
                 {(props) => {
-                  console.log(props);
                   return (
                     <Form>
                       {/* Heading */}

@@ -14,59 +14,11 @@ import { setCreatePassSuccess, setMessage } from "@/store/StoreAction";
 import { StoreContext } from "@/store/StoreContext";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Form, Formik } from "formik";
-import React, { useState } from "react";
+import React from "react";
 import { FaCheck, FaEye, FaEyeSlash } from "react-icons/fa";
-import { FiArrowRight, FiEye, FiEyeOff, FiLock, FiMail } from "react-icons/fi";
+import { FiArrowRight, FiLock, FiMail } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import * as Yup from "yup";
-
-// =============================================================================
-
-const rules = [
-  {
-    id: "length",
-    label: "Must be at least 8 characters long",
-    test: (p) => p.length >= 8,
-  },
-  {
-    id: "upper",
-    label: "Contains at least one uppercase letter",
-    test: (p) => /[A-Z]/.test(p),
-  },
-  {
-    id: "special",
-    label: "Contains at least one number or special character",
-    test: (p) => /[0-9!@#$%^&*]/.test(p),
-  },
-];
-
-const PasswordInput = ({ value, onChange, placeholder }) => {
-  const [show, setShow] = useState(false);
-  return (
-    <div className="relative">
-      <FiLock
-        size={13}
-        className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
-      />
-      <input
-        type={show ? "text" : "password"}
-        value={value}
-        onChange={onChange}
-        placeholder={placeholder}
-        className="w-full pl-9 pr-10 py-2.5 text-sm bg-white border border-slate-200 rounded-xl
-          text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-primary/50
-          focus:ring-2 focus:ring-primary/10 transition-all duration-150"
-      />
-      <button
-        type="button"
-        onClick={() => setShow((v) => !v)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
-      >
-        {show ? <FiEyeOff size={13} /> : <FiEye size={13} />}
-      </button>
-    </div>
-  );
-};
 
 const SetPassword = () => {
   const { store, dispatch } = React.useContext(StoreContext);
